@@ -24,9 +24,9 @@ For this tutorial, we are going to use several external components, and we need 
    ```
 2. Initialize the external model repositories
    ```sh
-   git submodule update --init --progress -- extern/cfe
-   git submodule update --init --progress -- extern/topmodel
-   git submodule update --init --progress -- extern/noah-mp-modular
+   git submodule update --init --remote --progress -- extern/cfe
+   git submodule update --init --remote --progress -- extern/topmodel
+   git submodule update --init --remote --progress -- extern/noah-mp-modular
    ```
 3. Compile the external libraries.  Note on some systems you may need to use `cmake3` insteand of `cmake`.
    TODO fix this in repo
