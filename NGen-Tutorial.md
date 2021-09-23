@@ -29,25 +29,6 @@ For this tutorial, we are going to use several external components, and we need 
    git submodule update --init --remote --progress -- extern/noah-mp-modular
    ```
 3. Compile the external libraries.  Note on some systems you may need to use `cmake3` insteand of `cmake`.
-   TODO fix this in repo
-   A bug exists in cfe that needs to be fixed before building.  Manually apply the following patch by editing
-   `extern/cfe/cfe/src/bmi_cfe.c` and add the lines with `+` below at line 1094 of the file.
-   ```diff
-    diff --git a/src/bmi_cfe.c b/src/bmi_cfe.c
-    index 2a717d9..5de9ac4 100755
-    --- a/src/bmi_cfe.c
-    +++ b/src/bmi_cfe.c
-    @@ -1094,7 +1094,11 @@ static int Get_value_ptr (Bmi *self, const char *name, void **dest)
-            *dest = ((cfe_state_struct *)(self->data))->flux_Qout_m;
-            return BMI_SUCCESS;
-        }
-    -
-    +   
-    +    if (strcmp (name, "RAIN_RATE") == 0) {
-    +        *dest = &((cfe_state_struct *)(self->data))->aorc.precip_kg_per_m2;
-    +        return BMI_SUCCESS;
-    +    }
-   ```
    ```sh
    cmake -B extern/cfe/cmake_build -S extern/cfe
    make -C extern/cfe/cmake_build
