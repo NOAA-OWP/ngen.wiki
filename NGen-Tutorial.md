@@ -136,7 +136,7 @@ ln -s ../extern
 But this time, we need to edit the config file, so copy it to this directory:
 
 ```sh
-cp data/cp data/example_realization_config_w_bmi_c__<linux/macos>.json ./realization_config.json
+cp data/example_realization_config_w_bmi_c__<linux/macos>.json ./realization_config.json
 ```
 
 Now copy some test data for topmodel
@@ -149,14 +149,67 @@ Edit the config file `realization_config.json`, specifically the formulation for
 
 Set the following variables to these values:
 - `"model_type_name": "bmi_c_topmodel"`
-- `"library_file": "./extern/topmodel/cmake_build/libtopmodelbmi.dylib"`
+- `"library_file": "./extern/topmodel/cmake_build/libtopmodelbmi.<dylib/so>"`
 - `"init_config": "./data/topmod.run"`
 - `"main_output_variable": "Qout"`
+- `"registration_function": "register_bmi_topmodel"`
 
 Now run the model
 ```sh
-../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realizaion_config.json
+../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realization_config.json
 ```
 
 Once again, you can check the outputs in `cat-27.csv` and `nex-26_output.csv`.
 
+## Running Noah-MP
+
+Setup a space to run the model:
+```sh
+mkdir noahmp
+cd noahmp
+ln -s ../data
+ln -s ../extern
+```
+
+Copy the bmi fortran realization config to the directory:
+
+```sh
+cp data/example_realization_config_w_bmi_c__<linux/macos>.json ./realization_config.json
+```
+
+Now copy some test data for topmodel
+
+```sh
+cp extern/noah-mp-modular/noah-mp-modular/modules/surface_bmi/run/bondville.dat .
+cp extern/noah-mp-modular/noah-mp-modular/modules/surface_bmi/run/namelist.input .
+```
+
+Edit the config file `realization_config.json`, specifically the formulation for cat-27.
+
+Set the following variables to these values:
+- `"name": "bmi_fortran",`
+- `"model_type_name": "bmi_fortran_noahmp"`
+- `"library_file": "./extern/noah-mp-modular/cmake_build/libsurfacebmi.<dylib/so>"`
+- `"init_config": "namelist.input"`
+- `"main_output_variable": "QINSUR"`
+- `"registration_function": "register_bmi"`
+- And replace the entire `variables_names_map` with
+    ```json
+    "variables_names_map" : {
+        "water_potential_evaporation_flux" : "potential_evapotranspiration",
+        "PRCPNONC" : "atmosphere_water__liquid_equivalent_precipitation_rate",
+        "Q2" : "atmosphere_air_water~vapor__relative_saturation",
+        "SFCTMP" : "land_surface_air__temperature",
+        "UU" : "land_surface_wind__x_component_of_velocity",
+        "VV" : "land_surface_wind__y_component_of_velocity",
+        "LWDN" : "land_surface_radiation~incoming~longwave__energy_flux",
+        "SOLDN" : "land_surface_radiation~incoming~shortwave__energy_flux",
+        "SFCPRS" : "land_surface_air__pressure"
+    }```
+
+Now run the model
+```sh
+../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realization_config.json
+```
+
+Once again, you can check the outputs in `cat-27.csv` and `nex-26_output.csv`.
