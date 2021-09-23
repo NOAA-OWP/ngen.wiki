@@ -1,11 +1,11 @@
-# NGen Tutorial
+# NGen Turtorial
 
 This Tutorial will walk through the steps to build NGen and execute several formulations on a small example catchment.
 We will use a terminal to download, compile, and run the NGen framework.
 
 # Building NGen
 
-A few dependencies are required to build and run NGen, those are documented in the [dependencies document](DEPENDENCIES.md).  For this tutorial, the minimum required dependencies are C/C++ compiler, CMake, and Boost.  Additionally, to use the Fortran BMI adapter, a Fortran Compiler is required to to build the middleware, gfortran should be sufficient.
+A few dependencies are required to build and run NGen, those are documented in the [dependencies document](DEPENDENCIES.md).  For this tutorial, the minium required depdnencies are C/C++ compiler, CMake, and Boost.  Additionally, to use the Fortran BMI adapter, a Fortran Compiler is required to to build the middleware, gfortran should be sufficient.
 
 The first step after ensuring your environment has the required dependencies is to clone the NGen repository.
 
@@ -106,7 +106,8 @@ ngen <catchment_data_path> <catchment subset ids> <nexus_data_path> <nexus subse
 The following commands create a space to store the simulation outputs
 and then links the relevant directories needed for forcing and libraries.
 Run `ngen`, pointing it to the hydrofabric files and selecting just cat-27 to run.  
-The [realization file](../data/example_realization_config_w_bmi_c__linux>.json) configures the relevant BMI settings required to connect to the CFE formulation.  Note that there are two possible configs, one for linux and one for macos, since these two systems name shared library files slightly different. Pick the file based on your platform.
+The [realization file](../data/example_realization_config_w_bmi_c__linux>.json) configures the relevant BMI settings required to connect to the CFE fomulation.  Note that there are two possible configs, one for linux and one for macos, since these two systems name shared library files slightly different. Pick the file based on your platform, and replace the `<linux/macos>` in the command below with just the name,
+e.g. `example_realization_config_w_bmi_c__linux.json`
 
 ```sh
 mkdir cfe
@@ -114,10 +115,48 @@ cd cfe
 ln -s ../data
 ln -s ../extern
 
-../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 data example_realization_config_w_bmi_c__<linux/macos>.json
+../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 data/example_realization_config_w_bmi_c__<linux/macos>.json
 ```
 
 Now you should see in your directory the outfiles `cat-27.csv` and `nex-26_output.csv`.  The `cat-27.csv` file contains a table
 of the model's `OUTPUT_VARS` for each time step.  `nex-26_output.csv` contains the nexus output, which is the modules `main_output_variable` (as defined in the realization configuration file).  This is currently multiplied by the catchments area (meters squared) as determined from the hydrofabric.
 
 Note, this is using a generic [config file](../data/bmi/c/cat_27_bmi_config.txt) to initialize the model.
+
+## Running Topmodel
+
+For this model run, we will repeat the basic steps above:
+```sh
+mkdir topmod
+cd topmod
+ln -s ../data
+ln -s ../extern
+```
+
+But this time, we need to edit the config file, so copy it to this directory:
+
+```sh
+cp data/cp data/example_realization_config_w_bmi_c__<linux/macos>.json ./realization_config.json
+```
+
+Now copy some test data for topmodel
+
+```sh
+cp ./extern/topmodel/topmodel/data/* data
+```
+
+Edit the config file `realization_config.json`, specifically the formulation for cat-27.
+
+Set the following variables to these values:
+- `"model_type_name": "bmi_c_topmodel"`
+- `"library_file": "./extern/topmodel/cmake_build/libtopmodelbmi.dylib"`
+- `"init_config": "./data/topmod.run"`
+- `"main_output_variable": "Qout"`
+
+Now run the model
+```sh
+../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realizaion_config.json
+```
+
+Once again, you can check the outputs in `cat-27.csv` and `nex-26_output.csv`.
+
