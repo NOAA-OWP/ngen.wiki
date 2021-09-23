@@ -1,0 +1,123 @@
+# NGen Tutorial
+
+This Tutorial will walk through the steps to build NGen and execute several formulations on a small example catchment.
+We will use a terminal to download, compile, and run the NGen framework.
+
+# Building NGen
+
+A few dependencies are required to build and run NGen, those are documented in the [dependencies document](DEPENDENCIES.md).  For this tutorial, the minimum required dependencies are C/C++ compiler, CMake, and Boost.  Additionally, to use the Fortran BMI adapter, a Fortran Compiler is required to to build the middleware, gfortran should be sufficient.
+
+The first step after ensuring your environment has the required dependencies is to clone the NGen repository.
+
+```sh
+git clone https://github.com/noaa-owp/ngen
+cd ngen
+```
+
+## Setting up the external components
+
+For this tutorial, we are going to use several external components, and we need to make sure they are properly set up.
+
+1. First, make sure the google test framework is ready, we will use it to verify our build passes expected tests
+   ```sh
+   git submodule update --init --recursive -- test/googletest
+   ```
+2. Initialize the external model repositories
+   ```sh
+   git submodule update --init --progress -- extern/cfe
+   git submodule update --init --progress -- extern/topmodel
+   git submodule update --init --progress -- extern/noah-mp-modular
+   ```
+3. Compile the external libraries.  Note on some systems you may need to use `cmake3` insteand of `cmake`.
+   TODO fix this in repo
+   A bug exists in cfe that needs to be fixed before building.  Manually apply the following patch by editing
+   `extern/cfe/cfe/src/bmi_cfe.c` and add the lines with `+` below at line 1094 of the file.
+   ```diff
+    diff --git a/src/bmi_cfe.c b/src/bmi_cfe.c
+    index 2a717d9..5de9ac4 100755
+    --- a/src/bmi_cfe.c
+    +++ b/src/bmi_cfe.c
+    @@ -1094,7 +1094,11 @@ static int Get_value_ptr (Bmi *self, const char *name, void **dest)
+            *dest = ((cfe_state_struct *)(self->data))->flux_Qout_m;
+            return BMI_SUCCESS;
+        }
+    -
+    +   
+    +    if (strcmp (name, "RAIN_RATE") == 0) {
+    +        *dest = &((cfe_state_struct *)(self->data))->aorc.precip_kg_per_m2;
+    +        return BMI_SUCCESS;
+    +    }
+   ```
+   ```sh
+   cmake -B extern/cfe/cmake_build -S extern/cfe
+   make -C extern/cfe/cmake_build
+   cmake -B extern/topmodel/cmake_build -S extern/topmodel
+   make -C extern/topmodel/cmake_build
+   cmake -B extern/noah-mp-modular/cmake_build -S extern/noah-mp-modular
+   make -C extern/noah-mp-modular/cmake_build
+   ```
+4. To use the noah-mp-modular fortran library, we need to build the iso_c_fortran_bmi middleware
+   ```sh
+   cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi
+   make -C extern/iso_c_fortran_bmi/cmake_build
+   ```
+
+## Configuring the NGen buid
+For this tutorial there are a few optional features of NGen that we need to enable and one we need to disable.
+This is all managed by the CMake build system.  To compile NGen for this tutorial, use the following build command
+```sh
+cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:=Off -DBMI_C_LIB_ACTIVE:=On -DBMI_FORTRAN_ACTIVE:=On
+```
+This configures NGen to not require Python support, as well as enabling support for C and Fortran BMI libraries,
+needed for Topmodel and Noah-MP respectively.
+
+Now we can compile NGen
+```sh
+make -j 8 -C cmake_build
+```
+
+## Testing the NGen build
+Before continuing, it might be a good idea to run the unit tests for NGen
+```sh
+./cmake_build/test/test_all
+```
+To test the BMI features, we need to build the external test models
+```sh
+   cmake -B extern/test_bmi_c/cmake_build -S extern/test_bmi_c
+   make -C extern/test_bmi_c/cmake_build
+   cmake -B extern/test_bmi_fortran/cmake_build -S extern/test_bmi_fortran
+   make -C extern/test_bmi_fortran/cmake_build
+```
+Then we can test C and Fortran BMI
+```sh
+./cmake_build/test/test_bmi_c
+./cmake_build/test/test_bmi_fortran
+```
+
+# Running Formulations with NGen
+
+Now that NGen is compiled, we can run some simple formulation tests.  The input to ngen looks like 
+```sh
+ngen <catchment_data_path> <catchment subset ids> <nexus_data_path> <nexus subset ids> <realization_config_path>
+```
+
+## Running CFE
+
+The following commands create a space to store the simulation outputs
+and then links the relevant directories needed for forcing and libraries.
+Run `ngen`, pointing it to the hydrofabric files and selecting just cat-27 to run.  
+The [realization file](../data/example_realization_config_w_bmi_c__linux>.json) configures the relevant BMI settings required to connect to the CFE formulation.  Note that there are two possible configs, one for linux and one for macos, since these two systems name shared library files slightly different. Pick the file based on your platform.
+
+```sh
+mkdir cfe
+cd cfe
+ln -s ../data
+ln -s ../extern
+
+../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 data example_realization_config_w_bmi_c__<linux/macos>.json
+```
+
+Now you should see in your directory the outfiles `cat-27.csv` and `nex-26_output.csv`.  The `cat-27.csv` file contains a table
+of the model's `OUTPUT_VARS` for each time step.  `nex-26_output.csv` contains the nexus output, which is the modules `main_output_variable` (as defined in the realization configuration file).  This is currently multiplied by the catchments area (meters squared) as determined from the hydrofabric.
+
+Note, this is using a generic [config file](../data/bmi/c/cat_27_bmi_config.txt) to initialize the model.
