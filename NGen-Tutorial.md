@@ -1,4 +1,4 @@
-# NGen Turtorial
+# NGen Tutorial
 
 This Tutorial will walk through the steps to build NGen and execute several formulations on a small example catchment.
 We will use a terminal to download, compile, and run the NGen framework.
