@@ -1,4 +1,4 @@
-# NGen Tutorial
+# NGen Turtorial
 
 This Tutorial will walk through the steps to build NGen and execute several formulations on a small example catchment.
 We will use a terminal to download, compile, and run the NGen framework.
@@ -18,14 +18,33 @@ cd ngen
 
 For this tutorial, we are going to use several external components, and we need to make sure they are properly set up.
 
+Note:
+Patch the .gitmodules.  Edit the file `.gitmodules` and make the following changes (+).
+```diff
+--- a/.gitmodules
++++ b/.gitmodules
+@@ -15,8 +15,9 @@
+        branch = master
+ [submodule "extern/topmodel/topmodel"]
+        path = extern/topmodel/topmodel
+-       url = git@github.com:NOAA-OWP/topmodel.git
++       url = https://github.com/NOAA-OWP/topmodel.git
+        branch = master
+ [submodule "extern/noah-mp-modular/noah-mp-modular"]
+        path = extern/noah-mp-modular/noah-mp-modular
+        url = https://github.com/noaa-owp/noah-mp-modular
++       branch = main
+```
+
 1. First, make sure the google test framework is ready, we will use it to verify our build passes expected tests
    ```sh
    git submodule update --init --recursive -- test/googletest
    ```
-2. Initialize the external model repositories
+2. Initialize the external model repositories.  The `--remote` flag here ensures the code is pulled from the remote source, not from the NGen cached commit.  Note we don't use `--remote` with topmodel.
+This is due to a bug with the latest version (the example data causes a memory corruption).
    ```sh
    git submodule update --init --remote --progress -- extern/cfe
-   git submodule update --init --remote --progress -- extern/topmodel
+   git submodule update --init --progress -- extern/topmodel
    git submodule update --init --remote --progress -- extern/noah-mp-modular
    ```
 3. Compile the external libraries.  Note on some systems you may need to use `cmake3` insteand of `cmake`.
@@ -43,7 +62,7 @@ For this tutorial, we are going to use several external components, and we need 
    make -C extern/iso_c_fortran_bmi/cmake_build
    ```
 
-## Configuring the NGen buid
+## Configuring the NGen build
 For this tutorial there are a few optional features of NGen that we need to enable and one we need to disable.
 This is all managed by the CMake build system.  To compile NGen for this tutorial, use the following build command
 ```sh
