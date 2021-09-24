@@ -101,6 +101,7 @@ Then we can test C and Fortran BMI
 
 ### TL;DR;
 Copy and paste the following into your shell.
+
 For MacOS
 ```sh
 git clone https://github.com/noaa-owp/ngen &&
