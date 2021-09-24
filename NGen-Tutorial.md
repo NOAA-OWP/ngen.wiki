@@ -100,7 +100,11 @@ Then we can test C and Fortran BMI
 ```
 
 ### TL;DR;
-Copy and paste the following into your shell.
+Copy and paste the following into your shell.  If you are on a system with both cmake and cmake3, set an alias to make sure you use cmake3.
+
+```sh
+alias cmake=cmake3
+```
 
 For MacOS
 ```sh
