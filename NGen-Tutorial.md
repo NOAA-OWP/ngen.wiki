@@ -47,6 +47,7 @@ This is due to a bug with the latest version (the example data causes a memory c
    git submodule update --init --progress -- extern/topmodel
    git submodule update --init --remote --progress -- extern/noah-mp-modular
    ```
+   If the git command fails, you may be using an older git version.  Remove the `--progress` flag and try again.
 3. Compile the external libraries.  Note on some systems you may need to use `cmake3` insteand of `cmake`.
    ```sh
    cmake -B extern/cfe/cmake_build -S extern/cfe
