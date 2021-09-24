@@ -43,9 +43,9 @@ Patch the .gitmodules.  Edit the file `.gitmodules` and make the following chang
 2. Initialize the external model repositories.  The `--remote` flag here ensures the code is pulled from the remote source, not from the NGen cached commit.  Note we don't use `--remote` with topmodel.
 This is due to a bug with the latest version (the example data causes a memory corruption).
    ```sh
-   git submodule update --init --remote --progress -- extern/cfe
-   git submodule update --init --progress -- extern/topmodel
-   git submodule update --init --remote --progress -- extern/noah-mp-modular
+   git submodule update --init --remote --progress -- extern/cfe/cfe
+   git submodule update --init --progress -- extern/topmodel/topmodel
+   git submodule update --init --remote --progress -- extern/noah-mp-modular/noah-mp-modular
    ```
    If the git command fails, you may be using an older git version.  Remove the `--progress` flag and try again.
 3. Compile the external libraries.  Note on some systems you may need to use `cmake3` insteand of `cmake`.
