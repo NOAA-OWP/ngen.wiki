@@ -101,6 +101,7 @@ Then we can test C and Fortran BMI
 
 ### TL;DR;
 Copy and paste the following into your shell.
+For MacOS
 ```sh
 git clone https://github.com/noaa-owp/ngen &&
 cd ngen &&
@@ -128,7 +129,34 @@ make -C extern/test_bmi_fortran/cmake_build &&
 ./cmake_build/test/test_bmi_c && 
 ./cmake_build/test/test_bmi_fortran
 ```
-
+For Linux
+```sh
+git clone https://github.com/noaa-owp/ngen &&
+cd ngen &&
+sed -i 's%git@github.com:NOAA-OWP/topmodel.git%https://github.com/NOAA-OWP/topmodel.git%g' .gitmodules && 
+echo "\tbranch = main" >> .gitmodules &&
+git submodule update --init --recursive -- test/googletest && 
+git submodule update --init --remote --progress -- extern/cfe && 
+git submodule update --init --progress -- extern/topmodel && 
+git submodule update --init --remote --progress -- extern/noah-mp-modular &&
+cmake -B extern/cfe/cmake_build -S extern/cfe && 
+make -C extern/cfe/cmake_build && 
+cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
+make -C extern/topmodel/cmake_build && 
+cmake -B extern/noah-mp-modular/cmake_build -S extern/noah-mp-modular && 
+make -C extern/noah-mp-modular/cmake_build &&
+cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi &&
+make -C extern/iso_c_fortran_bmi/cmake_build &&
+cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:=Off -DBMI_C_LIB_ACTIVE:=On -DBMI_FORTRAN_ACTIVE:=On &&
+make -j 8 -C cmake_build &&
+cmake -B extern/test_bmi_c/cmake_build -S extern/test_bmi_c && 
+make -C extern/test_bmi_c/cmake_build && 
+cmake -B extern/test_bmi_fortran/cmake_build -S extern/test_bmi_fortran && 
+make -C extern/test_bmi_fortran/cmake_build &&
+./cmake_build/test/test_all && 
+./cmake_build/test/test_bmi_c && 
+./cmake_build/test/test_bmi_fortran
+```
 Get a quick coffee...Then you should see
 
 ```sh
