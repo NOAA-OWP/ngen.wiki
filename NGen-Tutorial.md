@@ -109,9 +109,9 @@ cd ngen &&
 sed -i '' 's%git@github.com:NOAA-OWP/topmodel.git%https://github.com/NOAA-OWP/topmodel.git%g' .gitmodules && 
 echo "\tbranch = main" >> .gitmodules &&
 git submodule update --init --recursive -- test/googletest && 
-git submodule update --init --remote --progress -- extern/cfe && 
-git submodule update --init --progress -- extern/topmodel && 
-git submodule update --init --remote --progress -- extern/noah-mp-modular &&
+git submodule update --init --remote -- extern/cfe && 
+git submodule update --init -- extern/topmodel && 
+git submodule update --init --remote -- extern/noah-mp-modular &&
 cmake -B extern/cfe/cmake_build -S extern/cfe && 
 make -C extern/cfe/cmake_build && 
 cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
@@ -137,9 +137,9 @@ cd ngen &&
 sed -i 's%git@github.com:NOAA-OWP/topmodel.git%https://github.com/NOAA-OWP/topmodel.git%g' .gitmodules && 
 echo "\tbranch = main" >> .gitmodules &&
 git submodule update --init --recursive -- test/googletest && 
-git submodule update --init --remote --progress -- extern/cfe && 
-git submodule update --init --progress -- extern/topmodel && 
-git submodule update --init --remote --progress -- extern/noah-mp-modular &&
+git submodule update --init --remote -- extern/cfe && 
+git submodule update --init -- extern/topmodel && 
+git submodule update --init --remote -- extern/noah-mp-modular &&
 cmake -B extern/cfe/cmake_build -S extern/cfe && 
 make -C extern/cfe/cmake_build && 
 cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
