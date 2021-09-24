@@ -107,7 +107,7 @@ For MacOS
 git clone https://github.com/noaa-owp/ngen &&
 cd ngen &&
 sed -i '' 's%git@github.com:NOAA-OWP/topmodel.git%https://github.com/NOAA-OWP/topmodel.git%g' .gitmodules && 
-echo "\tbranch = main" >> .gitmodules &&
+echo -e "\tbranch = main" >> .gitmodules &&
 git submodule update --init --recursive -- test/googletest && 
 git submodule update --init --remote -- extern/cfe && 
 git submodule update --init -- extern/topmodel && 
@@ -135,7 +135,7 @@ For Linux
 git clone https://github.com/noaa-owp/ngen &&
 cd ngen &&
 sed -i 's%git@github.com:NOAA-OWP/topmodel.git%https://github.com/NOAA-OWP/topmodel.git%g' .gitmodules && 
-echo "\tbranch = main" >> .gitmodules &&
+echo -e "\tbranch = main" >> .gitmodules &&
 git submodule update --init --recursive -- test/googletest && 
 git submodule update --init --remote -- extern/cfe && 
 git submodule update --init -- extern/topmodel && 
