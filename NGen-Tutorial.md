@@ -5,7 +5,7 @@ We will use a terminal to download, compile, and run the NGen framework.
 
 # Building NGen
 
-A few dependencies are required to build and run NGen, those are documented in the [dependencies document](DEPENDENCIES.md).  For this tutorial, the minium required depdnencies are C/C++ compiler, CMake, and Boost.  Additionally, to use the Fortran BMI adapter, a Fortran Compiler is required to to build the middleware, gfortran should be sufficient.
+A few dependencies are required to build and run NGen, those are documented in the [dependencies document](https://github.com/NOAA-OWP/ngen/blob/master/doc/DEPENDENCIES.md).  For this tutorial, the minium required depdnencies are C/C++ compiler, CMake, and Boost.  Additionally, to use the Fortran BMI adapter, a Fortran Compiler is required to to build the middleware, gfortran should be sufficient.
 
 The first step after ensuring your environment has the required dependencies is to clone the NGen repository.
 
