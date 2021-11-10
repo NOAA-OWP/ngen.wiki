@@ -40,6 +40,7 @@ For this tutorial, we are going to use several external components, and we need 
    cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi
    make -C extern/iso_c_fortran_bmi/cmake_build
    ```
+  - While this is necessary at the time of this writing, this step should no longer be needed once [Issue #333](https://github.com/NOAA-OWP/ngen/issues/333) is resolved.
 
 ## Configuring the NGen build
 For this tutorial there are a few optional features of NGen that we need to enable and one we need to disable.
