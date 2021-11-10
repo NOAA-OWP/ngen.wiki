@@ -43,13 +43,11 @@ For this tutorial, we are going to use several external components, and we need 
   - While this is necessary at the time of this writing, this step should no longer be needed once [Issue #333](https://github.com/NOAA-OWP/ngen/issues/333) is resolved.
 
 ## Configuring the NGen build
-For this tutorial there are a few optional features of NGen that we need to enable and one we need to disable.
-This is all managed by the CMake build system.  To compile NGen for this tutorial, use the following build command
+NGen builds are managed by the CMake build system.  To create a build configuration to compile NGen, use a command like the following (assumed to be run from within the ngen repo directory):
 ```sh
-cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:=Off -DBMI_C_LIB_ACTIVE:=On -DBMI_FORTRAN_ACTIVE:=On
+cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=ON -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON
 ```
-This configures NGen to not require Python support, as well as enabling support for C and Fortran BMI libraries,
-needed for Topmodel and Noah-MP respectively.
+This configures NGen to compile with Python support, C BMI support, and Fortran BMI support, the latter two of which are needed for Topmodel and Noah-MP respectively.  Note that Python support in particular must be explicitly set to `OFF` to deactivate it.
 
 Now we can compile NGen
 ```sh
@@ -68,14 +66,15 @@ To test the BMI features, we need to build the external test models
 ```
 
 ```sh
-./cmake_build/test/test_all
+./cmake_build/test/test_unit
 ```
 
-Then we can test C and Fortran BMI
+Then we can test BMI integration
 
 ```sh
 ./cmake_build/test/test_bmi_c
 ./cmake_build/test/test_bmi_fortran
+./cmake_build/test/test_bmi_python
 ```
 
 ### TL;DR;
