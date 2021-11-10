@@ -88,12 +88,7 @@ For MacOS
 ```sh
 git clone https://github.com/noaa-owp/ngen &&
 cd ngen &&
-sed -i '' 's%git@github.com:NOAA-OWP/topmodel.git%https://github.com/NOAA-OWP/topmodel.git%g' .gitmodules && 
-echo -e "\tbranch = main" >> .gitmodules &&
-git submodule update --init --recursive -- test/googletest && 
-git submodule update --init --remote -- extern/cfe && 
-git submodule update --init -- extern/topmodel && 
-git submodule update --init --remote -- extern/noah-mp-modular &&
+git submodule update --init &&
 cmake -B extern/cfe/cmake_build -S extern/cfe && 
 make -C extern/cfe/cmake_build && 
 cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
@@ -102,7 +97,7 @@ cmake -B extern/noah-mp-modular/cmake_build -S extern/noah-mp-modular &&
 make -C extern/noah-mp-modular/cmake_build &&
 cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi &&
 make -C extern/iso_c_fortran_bmi/cmake_build &&
-cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:=Off -DBMI_C_LIB_ACTIVE:=On -DBMI_FORTRAN_ACTIVE:=On &&
+cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=ON -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON &&
 make -j 8 -C cmake_build &&
 cmake -B extern/test_bmi_c/cmake_build -S extern/test_bmi_c && 
 make -C extern/test_bmi_c/cmake_build && 
@@ -116,12 +111,7 @@ For Linux
 ```sh
 git clone https://github.com/noaa-owp/ngen &&
 cd ngen &&
-sed -i 's%git@github.com:NOAA-OWP/topmodel.git%https://github.com/NOAA-OWP/topmodel.git%g' .gitmodules && 
-echo -e "\tbranch = main" >> .gitmodules &&
-git submodule update --init --recursive -- test/googletest && 
-git submodule update --init --remote -- extern/cfe && 
-git submodule update --init -- extern/topmodel && 
-git submodule update --init --remote -- extern/noah-mp-modular &&
+git submodule update --init && 
 cmake -B extern/cfe/cmake_build -S extern/cfe && 
 make -C extern/cfe/cmake_build && 
 cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
@@ -130,7 +120,7 @@ cmake -B extern/noah-mp-modular/cmake_build -S extern/noah-mp-modular &&
 make -C extern/noah-mp-modular/cmake_build &&
 cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi &&
 make -C extern/iso_c_fortran_bmi/cmake_build &&
-cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:=Off -DBMI_C_LIB_ACTIVE:=On -DBMI_FORTRAN_ACTIVE:=On &&
+cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=ON -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON &&
 make -j 8 -C cmake_build &&
 cmake -B extern/test_bmi_c/cmake_build -S extern/test_bmi_c && 
 make -C extern/test_bmi_c/cmake_build && 
