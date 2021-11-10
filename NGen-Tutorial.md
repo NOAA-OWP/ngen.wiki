@@ -18,37 +18,13 @@ cd ngen
 
 For this tutorial, we are going to use several external components, and we need to make sure they are properly set up.
 
-Note:
-Patch the .gitmodules.  Edit the file `.gitmodules` and make the following changes (+).
-```diff
---- a/.gitmodules
-+++ b/.gitmodules
-@@ -15,8 +15,9 @@
-        branch = master
- [submodule "extern/topmodel/topmodel"]
-        path = extern/topmodel/topmodel
--       url = git@github.com:NOAA-OWP/topmodel.git
-+       url = https://github.com/NOAA-OWP/topmodel.git
-        branch = master
- [submodule "extern/noah-mp-modular/noah-mp-modular"]
-        path = extern/noah-mp-modular/noah-mp-modular
-        url = https://github.com/noaa-owp/noah-mp-modular
-+       branch = main
-```
 
-1. First, make sure the google test framework is ready, we will use it to verify our build passes expected tests
+1. First, make sure all the project submodules have been retrieved/updated.
    ```sh
-   git submodule update --init --recursive -- test/googletest
+   git submodule update --init 
    ```
-2. Initialize the external model repositories.  The `--remote` flag here ensures the code is pulled from the remote source, not from the NGen cached commit.  Note we don't use `--remote` with topmodel.
-This is due to a bug with the latest version (the example data causes a memory corruption).
-   ```sh
-   git submodule update --init --remote --progress -- extern/cfe/cfe
-   git submodule update --init --progress -- extern/topmodel/topmodel
-   git submodule update --init --remote --progress -- extern/noah-mp-modular/noah-mp-modular
-   ```
-   If the git command fails, you may be using an older git version.  Remove the `--progress` flag and try again.
-3. Compile the external libraries.  Note on some systems you may need to use `cmake3` insteand of `cmake`.
+  - It is possible to do this for an individual submodule as well, by appending `-- <submodule_path>` to the above command.  The submodules paths can be found in the `.gitmodules` file.
+2. Obtain any needed external BMI modules.  Several external modules have had configurations to build shared library files added within the ngen repo.  Those can be built using the following commands (note on some systems you may need to use `cmake3` instead of `cmake`).
    ```sh
    cmake -B extern/cfe/cmake_build -S extern/cfe
    make -C extern/cfe/cmake_build
@@ -57,7 +33,9 @@ This is due to a bug with the latest version (the example data causes a memory c
    cmake -B extern/noah-mp-modular/cmake_build -S extern/noah-mp-modular
    make -C extern/noah-mp-modular/cmake_build
    ```
-4. To use the noah-mp-modular fortran library, we need to build the iso_c_fortran_bmi middleware
+  - These examples are for convenience; depending on your realization configuration, you may not need to build all or any of theses.
+  - What matters is that the external module location (meaning the shared library file path for C/C++/Fortran) matches the realization configuration.   
+3. To use the noah-mp-modular fortran library, we need to build the iso_c_fortran_bmi middleware
    ```sh
    cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi
    make -C extern/iso_c_fortran_bmi/cmake_build
