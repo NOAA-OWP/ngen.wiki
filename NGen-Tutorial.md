@@ -228,11 +228,11 @@ Copy the bmi fortran realization config to the directory:
 cp data/example_realization_config_w_bmi_c__<linux/macos>.json ./realization_config.json
 ```
 
-Now copy some test data for topmodel
+Now copy some test data for noah-owp:
 
 ```sh
-cp extern/noah-mp-modular/noah-mp-modular/modules/surface_bmi/run/bondville.dat .
-cp extern/noah-mp-modular/noah-mp-modular/modules/surface_bmi/run/namelist.input .
+cp extern/noah-mp-modular/noah-mp-modular/data/bondville.dat .
+cp extern/noah-mp-modular/noah-mp-modular/run/namelist.input .
 ```
 
 Edit the config file `realization_config.json`, specifically the formulation for cat-27.
