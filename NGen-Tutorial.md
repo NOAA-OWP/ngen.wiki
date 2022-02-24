@@ -30,12 +30,12 @@ For this tutorial, we are going to use several external components, and we need 
    make -C extern/cfe/cmake_build
    cmake -B extern/topmodel/cmake_build -S extern/topmodel
    make -C extern/topmodel/cmake_build
-   cmake -B extern/noah-mp-modular/cmake_build -S extern/noah-mp-modular
-   make -C extern/noah-mp-modular/cmake_build
+   cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular
+   make -C extern/noah-owp-modular/cmake_build
    ```
   - These examples are for convenience; depending on your realization configuration, you may not need to build all or any of theses.
   - What matters is that the external module location (meaning the shared library file path for C/C++/Fortran) matches the realization configuration.   
-3. To use the noah-mp-modular fortran library, we need to build the iso_c_fortran_bmi middleware
+3. To use the noah-owp-modular fortran library, we need to build the iso_c_fortran_bmi middleware
    ```sh
    cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi
    make -C extern/iso_c_fortran_bmi/cmake_build
@@ -47,7 +47,7 @@ NGen builds are managed by the CMake build system.  To create a build configurat
 ```sh
 cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=OFF -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON
 ```
-This configures NGen to compile without Python support, with C BMI support, and with Fortran BMI support, the latter two of which are needed for Topmodel and Noah-MP respectively.  Note that Python support in particular must be explicitly set to `OFF` to deactivate it.
+This configures NGen to compile without Python support, with C BMI support, and with Fortran BMI support, the latter two of which are needed for Topmodel and Noah-OWP respectively.  Note that Python support in particular must be explicitly set to `OFF` to deactivate it.
 
 If you need Python, you can set it to `ON`, but you may need to create a local virtual environment directory at `.venv` and install `numpy`.
 
@@ -95,8 +95,8 @@ cmake -B extern/cfe/cmake_build -S extern/cfe &&
 make -C extern/cfe/cmake_build && 
 cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
 make -C extern/topmodel/cmake_build && 
-cmake -B extern/noah-mp-modular/cmake_build -S extern/noah-mp-modular && 
-make -C extern/noah-mp-modular/cmake_build &&
+cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular && 
+make -C extern/noah-owp-modular/cmake_build &&
 cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi &&
 make -C extern/iso_c_fortran_bmi/cmake_build &&
 cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=ON -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON &&
@@ -118,8 +118,8 @@ cmake -B extern/cfe/cmake_build -S extern/cfe &&
 make -C extern/cfe/cmake_build && 
 cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
 make -C extern/topmodel/cmake_build && 
-cmake -B extern/noah-mp-modular/cmake_build -S extern/noah-mp-modular && 
-make -C extern/noah-mp-modular/cmake_build &&
+cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular && 
+make -C extern/noah-owp-modular/cmake_build &&
 cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi &&
 make -C extern/iso_c_fortran_bmi/cmake_build &&
 cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=ON -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON &&
@@ -212,12 +212,12 @@ Now run the model
 
 Once again, you can check the outputs in `cat-27.csv` and `nex-26_output.csv`.
 
-## Running Noah-MP
+## Running Noah-OWP-Modular
 
 Setup a space to run the model:
 ```sh
-mkdir noahmp
-cd noahmp
+mkdir noahowp
+cd noahowp
 ln -s ../data
 ln -s ../extern
 ```
@@ -228,26 +228,26 @@ Copy the bmi fortran realization config to the directory:
 cp data/example_realization_config_w_bmi_c__<linux/macos>.json ./realization_config.json
 ```
 
-Now copy some test data for noah-owp:
+Now copy the namelist (model options) for Noah-OWP-Modular:
 
 ```sh
-cp extern/noah-mp-modular/noah-mp-modular/data/bondville.dat .
-cp extern/noah-mp-modular/noah-mp-modular/run/namelist.input .
+cp extern/noah-owp-modular/noah-owp-modular/run/namelist.input .
 ```
+
+Open the newly copied `namelist.input` file and modify the `parameter_dir` to include the path for the parameter tables. For this example, that is `./extern/noah-owp-modular/noah-owp-modular/parameters/`.
 
 Edit the config file `realization_config.json`, specifically the formulation for cat-27.
 
 Set the following variables to these values:
 - `"name": "bmi_fortran",`
-- `"model_type_name": "bmi_fortran_noahmp"`
-- `"library_file": "./extern/noah-mp-modular/cmake_build/libsurfacebmi.<dylib/so>"`
+- `"model_type_name": "bmi_fortran_noahowp"`
+- `"library_file": "./extern/noah-owp-modular/cmake_build/libsurfacebmi.<dylib/so>"`
 - `"init_config": "namelist.input"`
 - `"main_output_variable": "QINSUR"`
 - `"registration_function": "register_bmi"`
 - And replace the entire `variables_names_map` with
     ```json
     "variables_names_map" : {
-        "water_potential_evaporation_flux" : "potential_evapotranspiration",
         "PRCPNONC" : "atmosphere_water__liquid_equivalent_precipitation_rate",
         "Q2" : "atmosphere_air_water~vapor__relative_saturation",
         "SFCTMP" : "land_surface_air__temperature",
