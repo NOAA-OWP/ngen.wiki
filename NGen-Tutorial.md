@@ -205,6 +205,8 @@ Set the following variables to these values:
 - `"main_output_variable": "Qout"`
 - `"registration_function": "register_bmi_topmodel"`
 
+Additionally, TOPMODEL writes its own output files unless specifically told not to. If you want to only have Nextgen output, please set both the `stand_alone` and `output` flags to 0 in `topmod.run` and `subcat.dat`, respectively. More info [here](https://github.com/NOAA-OWP/topmodel/blob/master/docs/STAND_ALONE.md) and [here](https://github.com/NOAA-OWP/topmodel/blob/master/docs/INPUT_FILES_EXPLAINED.md#primary-configuration-file) and [here](https://github.com/NOAA-OWP/topmodel/blob/master/docs/INPUT_FILES_EXPLAINED.md#subcatchment-data).
+
 Now run the model
 ```sh
 ../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realization_config.json
