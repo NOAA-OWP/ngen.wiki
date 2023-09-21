@@ -86,7 +86,7 @@ Copy and paste the following into your shell.  If you are on a system with both 
 alias cmake=cmake3
 ```
 
-For MacOS
+Then run
 ```sh
 git clone https://github.com/noaa-owp/ngen &&
 cd ngen &&
@@ -109,29 +109,7 @@ make -C extern/test_bmi_fortran/cmake_build &&
 ./cmake_build/test/test_bmi_c && 
 ./cmake_build/test/test_bmi_fortran
 ```
-For Linux
-```sh
-git clone https://github.com/noaa-owp/ngen &&
-cd ngen &&
-git submodule update --init && 
-cmake -B extern/cfe/cmake_build -S extern/cfe && 
-make -C extern/cfe/cmake_build && 
-cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
-make -C extern/topmodel/cmake_build && 
-cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular && 
-make -C extern/noah-owp-modular/cmake_build &&
-cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi &&
-make -C extern/iso_c_fortran_bmi/cmake_build &&
-cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=ON -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON &&
-make -j 8 -C cmake_build &&
-cmake -B extern/test_bmi_c/cmake_build -S extern/test_bmi_c && 
-make -C extern/test_bmi_c/cmake_build && 
-cmake -B extern/test_bmi_fortran/cmake_build -S extern/test_bmi_fortran && 
-make -C extern/test_bmi_fortran/cmake_build &&
-./cmake_build/test/test_unit && 
-./cmake_build/test/test_bmi_c && 
-./cmake_build/test/test_bmi_fortran
-```
+
 Get a quick coffee...Then you should see
 
 ```sh
