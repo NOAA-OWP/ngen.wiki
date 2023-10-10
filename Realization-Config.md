@@ -2,11 +2,10 @@ The **realization configuration file** is a used-defined JSON file representing 
 
 > Model engine's concept of a unit of work may be conceptualized simply as an area of interest, as defined in the GIS/spatial community.
 
-Each unit of work is associated to a specific type of work - a [formulation](#) - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
+Each unit of work is associated to a specific type of work - a [[formulation|Formulation-Config]] - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
 
-> [!NOTE]
->
-> For information on defining formulations or modeling, refer to [Formulation Configuration](#).
+> :small_blue_diamond: **Note**:
+> For information on defining formulations or modeling, refer to [[Formulations|Formulation-Config]].
 
 ## Schema
 
@@ -19,7 +18,7 @@ The model engine realization configuration files are structured to represent the
 
 Now, to represent these components in JSON, we provide the following (pseudo) schema:
 
-```json
+```jsonc
 {
   // (1) Default Formulation
   "global": {<single-bmi> | <multi-bmi>},
@@ -44,8 +43,9 @@ Now, to represent these components in JSON, we provide the following (pseudo) sc
 }
 ```
 
-> [!NOTE]
-> - `<single-bmi>` and `<multi-bmi>` reference schemas are located in the [Formulation Configuration](#) documentation.
-> - `<routing-config>` reference schema is located in the [Routing Configuration](#) documentation.
-
+> :small_blue_diamond: **Note**:
+>
+> The `<single-bmi>` and `<multi-bmi>` reference schemas are located in the [[Formulations|Formulation-Config]] documentation.
+>
+> The `<routing-config>` reference schema is located in the [[Routing|Routing-Config]](#) documentation.
 
