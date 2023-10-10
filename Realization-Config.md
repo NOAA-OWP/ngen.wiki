@@ -1,10 +1,12 @@
-The **realization configuration file** is a used-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work**[^1] for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
+The **realization configuration file** is a used-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work** for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
 
-[^1]: Model engine's concept of a unit of work may be conceptualized simply as an area of interest, as defined in the GIS/spatial community.
+> :small_blue_diamond: **Note**:
+> Model engine's concept of a unit of work may be conceptualized simply as an area of interest, as defined in the GIS/spatial community.
 
-Each unit of work is associated to a specific type of work - a formulation[^2] - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
+Each unit of work is associated to a specific type of work - a **formulation** - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
 
-[^2]: For information on defining formulations or modeling, refer to [[Formulations|Formulation-Config]].
+> :small_blue_diamond: **Note**:
+> For information on defining formulations or modeling, refer to [[Formulations|Formulation-Config]].
 
 This representation of work aims to align with the overarching goal of model engine, and the NextGen Framework as a whole, of *hetereogenous modeling*, such that different types of work can be applied to units of work on an individual basis.
 
