@@ -63,5 +63,3 @@ Model engine enforces a common interface for usable models by requiring the use 
 
 > :small_blue_diamond: **Note**:
 > For more information on the requirements and usage of models, please refer to the [BMI conventions documentation](#).
-
-This representation of work aims to align with the overarching goal of model engine, and the NextGen Framework as a whole, of *hetereogenous modeling*, such that different types of work can be applied to units of work on an individual basis.

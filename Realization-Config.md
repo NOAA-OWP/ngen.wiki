@@ -8,6 +8,8 @@ Each unit of work is associated to a specific type of work - a [[formulation|For
 > :small_blue_diamond: **Note**:
 > For information on defining formulations or modeling, refer to [[Formulations|Formulation-Config]].
 
+This representation of work aims to align with the overarching goal of model engine, and the NextGen Framework as a whole, of *hetereogenous modeling*, such that different types of work can be applied to units of work on an individual basis.
+
 ## Schema
 
 The model engine realization configuration files are structured to represent these concepts with the following components:
