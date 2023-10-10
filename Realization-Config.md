@@ -1,5 +1,6 @@
 The **realization configuration file** is a used-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work** for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
 
+> :small_blue_diamond: **Note**:
 > Model engine's concept of a unit of work may be conceptualized simply as an area of interest, as defined in the GIS/spatial community.
 
 Each unit of work is associated to a specific type of work - a [[formulation|Formulation-Config]] - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
@@ -47,5 +48,5 @@ Now, to represent these components in JSON, we provide the following (pseudo) sc
 >
 > The `<single-bmi>` and `<multi-bmi>` reference schemas are located in the [[Formulations|Formulation-Config]] documentation.
 >
-> The `<routing-config>` reference schema is located in the [[Routing|Routing-Config]](#) documentation.
+> The `<routing-config>` reference schema is located in the [[Routing|Routing-Config]] documentation.
 
