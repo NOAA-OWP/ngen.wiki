@@ -4,8 +4,7 @@ The **realization configuration file** is a used-defined JSON file representing 
 
 Each unit of work is associated to a specific type of work - a [formulation](#) - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
 
-> **Important**
->
+> [!NOTE]
 > For information on defining formulations or modeling, refer to [Formulation Configuration](#).
 
 ## Schema
@@ -44,8 +43,7 @@ Now, to represent these components in JSON, we provide the following (pseudo) sc
 }
 ```
 
-> **Note**
->
+> [!NOTE]
 > - `<single-bmi>` and `<multi-bmi>` reference schemas are located in the [Formulation Configuration](#) documentation.
 > - `<routing-config>` reference schema is located in the [Routing Configuration](#) documentation.
 
