@@ -5,6 +5,7 @@ The **realization configuration file** is a used-defined JSON file representing 
 Each unit of work is associated to a specific type of work - a [formulation](#) - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
 
 > [!NOTE]
+>
 > For information on defining formulations or modeling, refer to [Formulation Configuration](#).
 
 ## Schema
