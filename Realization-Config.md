@@ -1,12 +1,10 @@
-The **realization configuration file** is a used-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work** for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
+The **realization configuration file** is a used-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work**[^1] for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
 
-> :small_blue_diamond: **Note**:
-> Model engine's concept of a unit of work may be conceptualized simply as an area of interest, as defined in the GIS/spatial community.
+[^1]: Model engine's concept of a unit of work may be conceptualized simply as an area of interest, as defined in the GIS/spatial community.
 
-Each unit of work is associated to a specific type of work - a [[formulation|Formulation-Config]] - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
+Each unit of work is associated to a specific type of work - a formulation[^2] - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
 
-> :small_blue_diamond: **Note**:
-> For information on defining formulations or modeling, refer to [[Formulations|Formulation-Config]].
+[^2]: For information on defining formulations or modeling, refer to [[Formulations|Formulation-Config]].
 
 This representation of work aims to align with the overarching goal of model engine, and the NextGen Framework as a whole, of *hetereogenous modeling*, such that different types of work can be applied to units of work on an individual basis.
 
@@ -52,3 +50,12 @@ Now, to represent these components in JSON, we provide the following (pseudo) sc
 >
 > The `<routing-config>` reference schema is located in the [[Routing|Routing-Config]] documentation.
 
+## Example Configurations
+
+**Scenario**: We want to perform rainfall-runoff modeling on our catchment domain and we know most of our analysis performs well with [TOPMODEL](https://github.com/NOAA-OWP/topmodel), but we want to approximate the National Water Model on some catchments using [CFE](https://github.com/NOAA-OWP/cfe) to measure the performance.
+
+> :warning: TODO
+
+**Scenario**: We want to produce land surface information using [Noah-MP-Modular](https://github.com/NOAA-OWP/noah-owp-modular) and forward the resulting variables to [CFE](https://github.com/NOAA-OWP/cfe) across our entire catchment domain.
+
+> :warning: TODO
