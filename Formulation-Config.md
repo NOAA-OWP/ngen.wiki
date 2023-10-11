@@ -61,5 +61,5 @@ A **formulation** is comprised of a model name, initial parameters, and configur
 ### Dynamic BMI Loading
 Model engine enforces a common interface for usable models by requiring the use of CSDMS's [Basic Model Interface](https://csdms.colorado.edu/wiki/BMI) as a means of interfacing to models across various programming languages. Moreover, we emplace certain [conventions](#) on top of the BMI in order to enable dynamic shared library loading, so that model engine can use different models at run-time without recompiling.  
 
-> :small_blue_diamond: **Note**:
+> **Note**
 > For more information on the requirements and usage of models, please refer to the [BMI conventions documentation](#).
