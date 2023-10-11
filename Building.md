@@ -19,37 +19,38 @@ This section describes the steps to build `ngen` from source.
 > **Note**
 > 
 > Only Boost headers are required. As a result, we will vendor in a copy of 1.72.0 after cloning the `ngen` repository. Package managers typically support installing a system-wide version of Boost, and that will be okay as long as the installed version is at least 1.72.0.
+
 ### Ubuntu
 ```sh
 apt-get install \
-	build-essential \ # for gcc
+    build-essential \ # for gcc
     cmake           \ # for cmake
     libudunits2-dev   # for udunits2
 ```
 ### RHEL7
 ```sh
 yum install \
-	devtoolset-8 \ # for gcc 8
-	cmake \        # for cmake
-	udunits2-devel # for udunits2
+    devtoolset-8 \ # for gcc 8
+    cmake \        # for cmake
+    udunits2-devel # for udunits2
 
 # scl enable devtoolset-8 bash # enable to use gcc
 ```
 ### RHEL8
 ```sh
 dnf install \
-	gcc-toolset-8 \
-	cmake \
-	udunits2-devel
+    gcc-toolset-8 \
+    cmake \
+    udunits2-devel
 
 # scl enable gcc-toolset-8 bash # enable to use gcc
 ```
 ### macOS
 ```sh
 brew install \
-	gcc \
-	cmake \
-	udunits
+    gcc \
+    cmake \
+    udunits
 ```
 
 ## Optional Dependencies
@@ -72,7 +73,7 @@ git clone https://github.com/NOAA-OWP/ngen.git
 cd ngen
 ```
 
-Update git submodules
+Update git submodules:
 ```sh
 git submodule update --init --recursive
 ```
@@ -93,27 +94,33 @@ git submodule update --init --recursive
 Create an [out-of-source](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Getting%20Started.html#directory-structure) build with any required options set:
 ```sh
 cmake \
-	-DNGEN_WITH_MPI:BOOL=OFF         \ # Enable MPI
-	-DNGEN_WITH_NETCDF:BOOL=ON       \ # Enable NetCDF
-	-DNGEN_WITH_SQLITE:BOOL=OFF      \ # Enable SQLite
-	-DNGEN_WITH_UDUNITS:BOOL=ON      \ # Enable UDUNITS
-	-DNGEN_WITH_BMI_FORTRAN:BOOL=OFF \ # Enable Fortran
-	-DNGEN_WITH_BMI_C:BOOL=ON        \ # Enable C
-	-DNGEN_WITH_PYTHON:BOOL=ON       \ # Enable Python
-	-DNGEN_WITH_ROUTING:BOOL=ON      \ # Enable t-route
-	-DNGEN_WITH_TESTS:BOOL=OFF       \ # Build unit tests
-	-DNGEN_QUIET:BOOL=OFF            \ # Suppress output
-	-B cmake_build                   \ # Build directory
-	-S .
+    -DNGEN_WITH_MPI:BOOL=OFF         \ # Enable MPI
+    -DNGEN_WITH_NETCDF:BOOL=ON       \ # Enable NetCDF
+    -DNGEN_WITH_SQLITE:BOOL=OFF      \ # Enable SQLite
+    -DNGEN_WITH_UDUNITS:BOOL=ON      \ # Enable UDUNITS
+    -DNGEN_WITH_BMI_FORTRAN:BOOL=OFF \ # Enable Fortran
+    -DNGEN_WITH_BMI_C:BOOL=ON        \ # Enable C
+    -DNGEN_WITH_PYTHON:BOOL=ON       \ # Enable Python
+    -DNGEN_WITH_ROUTING:BOOL=ON      \ # Enable t-route
+    -DNGEN_WITH_TESTS:BOOL=OFF       \ # Build unit tests
+    -DNGEN_QUIET:BOOL=OFF            \ # Suppress output
+    -B cmake_build                   \ # Build directory
+    -S .
 ```
 
 Build the `ngen` executable:
 ```sh
-cmake \
-	--build cmake_build \ # Build directory
-	-t ngen             \ # Target
-	--                  \ 
-	-j $(nproc)
+cmake --build cmake_build -t ngen -- -j $(nproc)
 ```
 
-Now, you can run `./ngen` to see the usage text.
+Now, you can run `./cmake_build/ngen` to see the usage text.
+
+## Testing
+
+If you'd like to run the unit testing suite, then you can additionally build the `test_unit` target:
+
+```sh
+cmake --build cmake_build -t test_unit -- -j $(nproc)
+```
+
+Then, running `./cmake_build/test_unit` will execute `ngen`'s unit tests.
