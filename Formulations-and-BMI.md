@@ -78,8 +78,8 @@ There are some special BMI formulation config parameters which are required in c
   * Required for C-based BMI model formulations
 * `registration_function`
   * Name of the [bootstrapping pointer registration function](#additional-bootstrapping-function-needed) in the external module 
-  * required for C-based BMI modules if the module's implemented function is not named `register_bmi` as discussed [here](#additional-bootstrapping-function-needed)
-  * only needed for C-based BMI modules
+  * required for BMI modules if the module's implemented function is not named `register_bmi` as discussed [here](#additional-bootstrapping-function-needed)
+  * required for BMI modules that interfacing through C (i.e. C, C++, Fortran).
 * `python_type`
   * Name of the Python class that represents a BMI model, including the package name as appropriate.
   * Required for Python-based BMI modules
