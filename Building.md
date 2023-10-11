@@ -2,7 +2,8 @@
 
 This section describes the steps to build `ngen` from source.
 
-> :large_orange_diamond: Important:
+> **Important**
+>
 > `ngen` does not support building on Windows or with MSVC.
 ## Required Dependencies
 `ngen` requires the following dependencies for core execution:
