@@ -10,7 +10,6 @@
 
 * [[Realizations|Realization-Config]]
 * [[Formulations|Formulation-Config]]
-* [[Routing|Routing-Config]]
 
 **Technical References**
 
