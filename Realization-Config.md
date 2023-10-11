@@ -75,7 +75,7 @@ graph LR;
 
 ### Single-BMI Configuration
 
-**Scenario**: We want to perform rainfall-runoff modeling on our catchment domain and we know most of our analysis performs well with [TOPMODEL](https://github.com/NOAA-OWP/topmodel), but we want to approximate the National Water Model on some catchments using [CFE](https://github.com/NOAA-OWP/cfe) to measure the performance.
+**Scenario**: We want to perform rainfall-runoff modeling across all divides in our domain. We know most of our analysis performs well with [TOPMODEL](https://github.com/NOAA-OWP/topmodel), but we want to approximate the National Water Model on some divides using [CFE](https://github.com/NOAA-OWP/cfe) to measure the performance.
 
 *Requirements*:
 - Built TOPMODEL shared library, e.g. `/my_build_dir/topmodel/libtopmodel.so`
@@ -85,7 +85,7 @@ graph LR;
 
 ### Multi-BMI Configuration
 
-**Scenario**: We want to produce land surface information using [Noah-MP-Modular](https://github.com/NOAA-OWP/noah-owp-modular) and forward the resulting variables to [CFE](https://github.com/NOAA-OWP/cfe) across our entire catchment domain.
+**Scenario**: We want to simulate land surface states using [Noah-MP-Modular](https://github.com/NOAA-OWP/noah-owp-modular) and pass the resulting outputs to [CFE](https://github.com/NOAA-OWP/cfe) across all catchments in our domain.
 
 > **Warning**
 > TODO
