@@ -1,9 +1,9 @@
 The **realization configuration file** is a user-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work** for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
 
 > **Note**
-> Model engine's concept of a unit of work may be conceptualized simply as an area of interest, as defined in the GIS/spatial community.
+> We can also think of a unit of work as an [area or region of interest](https://en.wikipedia.org/wiki/Region_of_interest).
 
-Each unit of work is associated to a specific type of work - a **formulation** - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
+Each unit of work is associated to a specific *type of work* - a **formulation** - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
 
 > **Note**
 > For information on defining formulations or modeling, refer to [[Formulations|Formulation-Config]].
@@ -77,11 +77,13 @@ graph LR;
 
 **Scenario**: We want to perform rainfall-runoff modeling across all divides in our domain. We know most of our analysis performs well with [TOPMODEL](https://github.com/NOAA-OWP/topmodel), but we want to approximate the National Water Model on some divides using [CFE](https://github.com/NOAA-OWP/cfe) to measure the performance.
 
+In this case, we will consider `cat-11410` and `cat-11224` as our divides that will use CFE. Since we want to use TOPMODEL for the remaining defaults, we will define its formulation in the `global` section of the realization config.
+
 *Requirements*:
 - Built TOPMODEL shared library, e.g. `/my_build_dir/topmodel/libtopmodel.so`
+- TOPMODEL initialization configuration file
 - Built CFE shared library, e.g. `/my_build_dir/cfe/libcfe.so`
-
-
+- CFE initialization configuration files for `cat-11410` and `cat-11224`
 
 ### Multi-BMI Configuration
 
