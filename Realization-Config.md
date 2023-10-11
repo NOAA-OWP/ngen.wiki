@@ -42,15 +42,15 @@ Now, to represent these components in JSON, we provide the following (pseudo) sc
 
   // (4) Additional Options/Operations
   "output_root": "path",
-  "routing": {<routing-config>}
+  "routing": {
+    "t_route_config_file_with_path": "path"
+  }
 }
 ```
 
 > **Note**
 >
 > The `<single-bmi>` and `<multi-bmi>` reference schemas are located in the [[Formulations|Formulation-Config]] documentation.
->
-> The `<routing-config>` reference schema is located in the [[Routing|Routing-Config]] documentation.
 
 ## Example Configurations
 
