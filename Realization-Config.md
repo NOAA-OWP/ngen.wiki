@@ -1,4 +1,4 @@
-The **realization configuration file** is a used-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work** for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
+The **realization configuration file** is a user-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work** for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
 
 > **Note**
 > Model engine's concept of a unit of work may be conceptualized simply as an area of interest, as defined in the GIS/spatial community.
