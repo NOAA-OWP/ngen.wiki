@@ -21,16 +21,24 @@ The model engine realization configuration files are structured to represent the
 
 Now, to represent these components in JSON, we provide the following (pseudo) schema:
 
-```jsonc
+```json
 {
   // (1) Default Formulation
-  "global": {<single-bmi> | <multi-bmi>},
+  "global": {
+    "formulations": ["<single-bmi> | <multi-bmi>"],
+    "forcing": {}
+  },
 
   // (2) Specific Formulation(s)
   "catchments": {
-    "<id-1>": {<single-bmi> | <multi-bmi>},
-    "<id-2>": {<single-bmi> | <multi-bmi>},
-    ...
+    "<id-1>": {
+      "formulations": ["<single-bmi> | <multi-bmi>"],
+      "forcing": {}
+    },
+    "<id-2>": {
+      "formulations": ["<single-bmi> | <multi-bmi>"],
+      "forcing": {}
+    }
   },
 
   // (3) Temporal Domain
