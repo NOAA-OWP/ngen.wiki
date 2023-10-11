@@ -3,8 +3,8 @@
 This section describes the steps to build `ngen` from source.
 
 > **Important**
->
 > `ngen` does not support building on Windows or with MSVC.
+
 ## Required Dependencies
 `ngen` requires the following dependencies for core execution:
 
@@ -17,7 +17,6 @@ This section describes the steps to build `ngen` from source.
 - Boost (≥1.72.0)
 
 > **Note**
-> 
 > Only Boost headers are required. As a result, we will vendor in a copy of 1.72.0 after cloning the `ngen` repository. Package managers typically support installing a system-wide version of Boost, and that will be okay as long as the installed version is at least 1.72.0.
 
 ### Ubuntu
@@ -79,7 +78,6 @@ git submodule update --init --recursive
 ```
 
 > **Note**
-> 
 > If you do not have a system Boost installation, then you can vendor 1.72.0:
 > 
 > ```sh
