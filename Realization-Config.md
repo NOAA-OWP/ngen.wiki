@@ -1,3 +1,17 @@
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Background](#background)
+- [Schema](#schema)
+- [Example Configurations](#example-configurations)
+    * [Units of Work / Area of Interest](#units-of-work--area-of-interest)
+    * [Single-BMI Configuration](#single-bmi-configuration)
+    * [Multi-BMI Configuration](#multi-bmi-configuration)
+
+</details>
+
+## Background
+
 The **realization configuration file** is a user-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work** for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
 
 > **Note**
