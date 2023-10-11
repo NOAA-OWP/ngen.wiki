@@ -36,7 +36,7 @@
 
 # Formulation Config
 
-A **formulation** is comprised of a model name, initial parameters, and configuration options. Semantically, each formulation is either a recipe on top of a *single* BMI model, or an arbitrary set of BMI models (i.e. *multi*-BMI). As such, there are two possible representations for a **formulation configuration**. The catchment entry in the formulation/realization config must be set to used the appropriate type for the associated BMI realization, via the formulation's `name` JSON element.  E.g.:
+A **formulation** is comprised of a model name, initial parameters, and configuration options. Semantically, each formulation is either a recipe on top of a *single* BMI model, a pipeline of BMI models (i.e. *multi*-BMI), or an ensemble of BMI models. Currently, only single-module and multi-module BMI formulations are supported as possible representations for a **formulation configuration**. The catchment entry in the formulation/realization config must be set to used the appropriate type for the associated BMI realization, via the formulation's `name` JSON element.  E.g.:
 
 ```javascript
 //...
