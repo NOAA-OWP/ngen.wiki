@@ -85,6 +85,105 @@ In this case, we will consider `cat-11410` and `cat-11224` as our divides that w
 - Built CFE shared library, e.g. `/my_build_dir/cfe/libcfe.so`
 - CFE initialization configuration files for `cat-11410` and `cat-11224`
 
+<details>
+<summary><strong>Realization Configuration JSON</strong></summary>
+
+```json
+{
+  "global": {
+    "formulations": [
+      {
+        "name": "bmi_c",
+        "params": {
+          "model_type_name": "topmodel",
+          "library_file": "/my_build_dir/topmodel/libtopmodel.so",
+          "init_config": "",
+          "registration_function": "register_bmi_topmodel",
+          "main_output_variable": "Q",
+          "allow_exceed_end_time": true,
+          "uses_forcing_file": false,
+          "variables_names_map": {
+            "water_potential_evaporation_flux": "potential_evapotranspiration",
+            "atmosphere_water__liquid_equivalent_precipitation_rate": "precip_rate"
+          },
+          "model_params": {
+            "name": "Catchment Calibration Data",
+            "inputs_file": "/my_build_dir/topmodel/tm_inputs.dat",
+            "subcat_file": "",
+            "params_files": "/my_build_dir/topmodel/tm_params.dat",
+            "topmod_output_file": "./tm_topmod.out",
+            "hydro_output_file": "./tm_hyd.out"
+          }
+        }
+      }
+    ]
+  },
+  "catchments": {
+    "cat-11410": {
+      "formulations": [
+        {
+          "name": "bmi_c",
+          "params": {
+            "model_type_name": "bmi_cfe",
+            "library_file": "/my_build_dir/cfe/libcfe.so",
+            "init_config": "/my_build_dir/cfe/cat-11410_cfe_config.txt",
+            "registration_function": "register_bmi_cfe",
+            "main_output_variable": "Q_OUT",
+            "allow_exceed_end_time": true,
+            "uses_forcing_file": false,
+            "variables_names_map": {
+              "water_potential_evaporation_flux": "potential_evapotranspiration",
+              "atmosphere_water__liquid_equivalent_precipitation_rate": "precip_rate",
+              "atmosphere_air_water~vapor__relative_saturation": "SPFH_2maboveground",
+              "land_surface_air__temperature": "TMP_2maboveground",
+              "land_surface_wind__x_component_of_velocity": "UGRD_10maboveground",
+              "land_surface_wind__y_component_of_velocity": "VGRD_10maboveground",
+              "land_surface_radiation~incoming~longwave__energy_flux": "DLWRF_surface",
+              "land_surface_radiation~incoming~shortwave__energy_flux": "DSWRF_surface",
+              "land_surface_air__pressure": "PRES_surface"
+            }
+          }
+        }
+      ]
+    },
+    "cat-11224": {
+      "formulations": [
+        {
+          "name": "bmi_c",
+          "params": {
+            "model_type_name": "bmi_cfe",
+            "library_file": "/my_build_dir/cfe/libcfe.so",
+            "init_config": "/my_build_dir/cfe/cat-11224_cfe_config.txt",
+            "registration_function": "register_bmi_cfe",
+            "main_output_variable": "Q_OUT",
+            "allow_exceed_end_time": true,
+            "uses_forcing_file": false,
+            "variables_names_map": {
+              "water_potential_evaporation_flux": "potential_evapotranspiration",
+              "atmosphere_water__liquid_equivalent_precipitation_rate": "precip_rate",
+              "atmosphere_air_water~vapor__relative_saturation": "SPFH_2maboveground",
+              "land_surface_air__temperature": "TMP_2maboveground",
+              "land_surface_wind__x_component_of_velocity": "UGRD_10maboveground",
+              "land_surface_wind__y_component_of_velocity": "VGRD_10maboveground",
+              "land_surface_radiation~incoming~longwave__energy_flux": "DLWRF_surface",
+              "land_surface_radiation~incoming~shortwave__energy_flux": "DSWRF_surface",
+              "land_surface_air__pressure": "PRES_surface"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "time": {
+    "start_time": "2012-05-01 00:00:00",
+    "end_time": "2012-05-02 23:00:00",
+    "output_interval": 3600
+  }
+}
+```
+
+</details>
+
 ### Multi-BMI Configuration
 
 **Scenario**: We want to simulate land surface states using [Noah-MP-Modular](https://github.com/NOAA-OWP/noah-owp-modular) and pass the resulting outputs to [CFE](https://github.com/NOAA-OWP/cfe) across all catchments in our domain.
