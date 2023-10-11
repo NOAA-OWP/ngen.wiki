@@ -20,7 +20,7 @@ The **realization configuration file** is a user-defined JSON file representing 
 Each unit of work is associated to a specific *type of work* - a **formulation** - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
 
 > **Note**
-> For information on defining formulations or modeling, refer to [[Formulations|Formulation-Config]].
+> For information on defining formulations or modeling, refer to [[Formulations and BMI]].
 
 This representation of work aims to align with the overarching goal of model engine, and the NextGen Framework as a whole, of *hetereogenous modeling*, such that different types of work can be applied to units of work on an individual basis.
 
@@ -72,7 +72,7 @@ Now, to represent these components in JSON, we provide the following (pseudo) sc
 
 > **Note**
 >
-> The `<single-bmi>` and `<multi-bmi>` reference schemas are located in the [[Formulations|Formulation-Config]] documentation.
+> The `<single-bmi>` and `<multi-bmi>` reference schemas are located in the [[Formulations and BMI]] documentation.
 
 ## Example Configurations
 
