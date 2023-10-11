@@ -9,7 +9,7 @@
 **Configuration**
 
 * [[Realizations|Realization-Config]]
-* [[Formulations|Formulation-Config]]
+* [[Formulations and BMI]]
 
 **Technical References**
 
