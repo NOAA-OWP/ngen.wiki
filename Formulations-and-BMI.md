@@ -61,6 +61,8 @@ Certain parameters are strictly required in the formulation/realization JSON con
   * the string value of the primary output variable
   * this is the value that returned by the realization's `get_response()`
   * the string must match an item return by the relevant variant of the BMI `get_output_var_names()` function
+* `library_file`
+  * Path to the library file for the BMI library
 * `modules`
   * a list of individual formulation configs for component modules of a BMI multi-module formulation
   * each item in the list will be another nested JSON config object for a BMI formulation
@@ -73,13 +75,10 @@ There are some special BMI formulation config parameters which are required in c
   * must be set whenever a model needs to read its own forcings directly
     * this is set/indicated using `uses_forcing_file` as described above
   * the BMI model's initialization config (i.e., `init_config` above) may define an analogous property, and the two should properly correspond in such cases
-* `library_file`
-  * Path to the library file for the BMI library
-  * Required for C-based BMI model formulations
 * `registration_function`
   * Name of the [bootstrapping pointer registration function](#additional-bootstrapping-function-needed) in the external module 
   * required for BMI modules if the module's implemented function is not named `register_bmi` as discussed [here](#additional-bootstrapping-function-needed)
-  * required for BMI modules that interfacing through C (i.e. C, C++, Fortran).
+  * required for BMI modules that interface through C (i.e. C, C++, Fortran).
 * `python_type`
   * Name of the Python class that represents a BMI model, including the package name as appropriate.
   * Required for Python-based BMI modules
@@ -203,7 +202,7 @@ There are some special BMI formulation config parameters which are required in c
 
 # BMI Models
 
-Model engine enforces a common interface for usable models by requiring the use of  as a means of interfacing to models across various programming languages. Moreover, we emplace certain conventions on top of the BMI in order to enable dynamic shared library loading, so that model engine can use different models at run-time without recompiling.
+Model engine enforces a common interface for usable models by requiring the use of  as a means of interfacing to models across various programming languages. Moreover, we emplace certain [conventions](https://github.com/NOAA-OWP/ngen/blob/master/doc/BMIconventions.md) on top of the BMI to enable dynamic shared library loading, in order to support using different models at run-time without recompiling model engine.
 
 - [[BMI in C|BMI-C]]
 - [[BMI in C++|BMI-Cpp]]
