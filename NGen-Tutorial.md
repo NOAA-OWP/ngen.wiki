@@ -236,7 +236,8 @@ Set the following variables to these values:
         "LWDN" : "land_surface_radiation~incoming~longwave__energy_flux",
         "SOLDN" : "land_surface_radiation~incoming~shortwave__energy_flux",
         "SFCPRS" : "land_surface_air__pressure"
-    }```
+    }
+    ```
 
 Now run the model
 ```sh
