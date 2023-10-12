@@ -5,6 +5,7 @@
 * [[Quickstart|NGen-Tutorial]]
 * [[Building]]
 * [[Usage]]
+* [[Testing]]
 
 **Configuration**
 
