@@ -15,7 +15,10 @@
     * [[BMI in C++|BMI-Cpp]]
     * [[BMI in Fortran|BMI-Fortran]]
     * [[BMI in Python|BMI-Python]]
+* [[Routing]]
 
 **Technical References**
 
 * [[Spatial Coupler]]
+* [[Hydrofabric]]
+
