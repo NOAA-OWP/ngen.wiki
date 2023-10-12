@@ -1,9 +1,5 @@
 # BMI Models Written in Python
 
-  - [Enabling Python Integration](#enabling-python-integration)
-  - [BMI Python Model as Package Class](#bmi-python-model-as-package-class)
-  - [BMI Python Example](#bmi-python-example)
-
 ## Enabling Python Integration
 
 Python integration is controlled with the CMake build flag `NGEN_ACTIVATE_PYTHON`, however this currently defaults to "On"--you would need to turn this off if Python is not available in your environment. See [the Dependencies documentation](https://github.com/NOAA-OWP/ngen/blob/master/doc/DEPENDENCIES.md#python-3-libraries) for specifics on Python requirements, but in summary you will need a working Python environment with NumPy installed. You can set up a Python environment anywhere with the usual environment variables. The appropriate Python environment should be active in the shell when ngen is run.
