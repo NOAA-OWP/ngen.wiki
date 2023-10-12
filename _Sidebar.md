@@ -20,6 +20,6 @@
 **Technical References**
 
 * [[Spatial Coupler]]
-* [[Hydrofabric]]
+* [Hydrofabric](https://noaa-owp.github.io/hydrofabric/articles/index.html)
 * [[Layers]]
 
