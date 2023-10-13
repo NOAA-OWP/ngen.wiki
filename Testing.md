@@ -1,7 +1,7 @@
 ### Goals
-We setup the automated Github tests to comprehensively test all pull requests for code merging into the **ngen** master branch to ensure the commited codes are working correctly without any inadvertently human introduced error. The tests are setup for Linux and MacOS operating systems as of this writing.
+We setup the automated Github tests to comprehensively test all pull requests for code merging into the [**ngen**](https://github.com/NOAA-OWP/ngen) master branch to ensure the commited codes are working correctly without any inadvertently human introduced error. The tests are setup for Linux and MacOS operating systems as of this writing.
 
-### Actions
+### Github Actions
 All pull requests for code merging into the master branch are tested in Github by running the comprehensive automated test, using Github action and work flow codes. The Github action codes consist of **ngen_build, ngen_submodule_build, and clean_build**. They are responsible for settting up inputs and outputs, create the general build environment and command structure for building libraries and executable, including dependencies. 
 
 The **ngen-build** actions install MPI, NetCDF, UDUNITS, Boost, Python and dependencies, define compilers flags and download submodules. Then, the action codes setup the general command to build the target executable using cmake with various user defined options, which are managed by _CMakelist.txt_ in the project and subdirectories. The ngen-submodule-build works similar to ngen-build, but only builds a single submodule library, so is also simpler. **clean-build** actions clean up the build directory. 
