@@ -123,12 +123,21 @@ Get a quick coffee...Then you should see
 
 Everything built correctly!
 
+> **Important**
+> For a more information on the `ngen` build process, see [[Building]].
+
 # Running Formulations with NGen
 
 Now that NGen is compiled, we can run some simple formulation tests.  The input to ngen looks like 
 ```sh
 ngen <catchment_data_path> <catchment subset ids> <nexus_data_path> <nexus subset ids> <realization_config_path>
 ```
+
+> **Important**
+> For a more information on `ngen` usage, see [[Usage]].
+
+> **Important**
+> For a more information on `ngen`'s use of formulations/BMI, see [[Formulations and BMI]].
 
 ## Running CFE
 
