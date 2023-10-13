@@ -45,7 +45,7 @@ For this tutorial, we are going to use several external components, and we need 
 ## Configuring the NGen build
 NGen builds are managed by the CMake build system.  To create a build configuration to compile NGen, use a command like the following (assumed to be run from within the ngen repo directory):
 ```sh
-cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=OFF -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON
+cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=OFF -DNGEN_WITH_BMI_C:BOOL=ON -DNGEN_WITH_BMI_FORTRAN:BOOL=ON
 ```
 This configures NGen to compile without Python support, with C BMI support, and with Fortran BMI support, the latter two of which are needed for Topmodel and Noah-OWP respectively.  Note that Python support in particular must be explicitly set to `OFF` to deactivate it.
 
