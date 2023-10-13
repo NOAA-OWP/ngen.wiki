@@ -106,6 +106,9 @@ cmake \
     -S .
 ```
 
+> **Warning**
+> If you are reading through `ngen` documentation, you may come across CMake configuration options that resemble `NGEN_ACTIVATE_PYTHON` or `UDUNITS_ACTIVE`. These options will work in place of the corresponding `NGEN_WITH_*` option, however, they are deprecated and will output a depreciation warning on build. See the root [CMakeLists](https://github.com/NOAA-OWP/ngen/blob/master/CMakeLists.txt#L58-L66) for options that are considered deprecated.
+
 Build the `ngen` executable:
 ```sh
 cmake --build cmake_build -t ngen -- -j $(nproc)
