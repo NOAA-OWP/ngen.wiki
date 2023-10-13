@@ -1,13 +1,15 @@
 ## Prerequisites
 
 1. A [subset](https://noaa-owp.github.io/hydrofabric/articles/05-subsetting.html) of the NOAA NextGen Hydrofabric in either GeoJSON or as a GeoPackage.
+
    > **Note**
    > If using GeoJSON, you will need files for both the `divides` and `nexus` layers.
-1. A [[realization configuration file|Realization Config]]
+
+2. A [[realization configuration file|Realization Config]]
 	1. Compiled shared libraries
 	2. Model initialization files, if necessary
-2. (If performing channel routing) A [[routing configuration file|Routing]] with reference to it in your realization configuration
-3. (If using MPI and partitioning) A partition configuration file
+3. (If performing channel routing) A [[routing configuration file|Routing]] with reference to it in your realization configuration
+4. (If using MPI and partitioning) A partition configuration file
 
 ## Running
 Once you have the necessary prerequisites, all that's left is to call your `ngen` executable with the correct CLI arguments.
