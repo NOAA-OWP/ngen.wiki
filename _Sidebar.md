@@ -16,6 +16,7 @@
     * [[BMI in Fortran|BMI-Fortran]]
     * [[BMI in Python|BMI-Python]]
 * [[Routing]]
+* [[Partition Generator|partition‐generator]]
 
 **Technical References**
 
