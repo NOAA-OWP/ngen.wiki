@@ -20,4 +20,7 @@ The call
 
 `partitionGenerator example-catchments example_nexuses example-partition-8 8 '' ''`
 
-will create a partition file with 8 partitions using all catchment and nexus ids defined in the input file.
+will create a partition file with 8 partitions using all catchment and nexus ids defined in the input file. To instead create a partition file with a subset of nexus and catchment ids the call would instead be:
+
+`partitionGenerator example-catchments example_nexuses example-partition-8 8 'catchment-id1, catchment-id2,...' 'nexus-id1, nexus-id2'`
+
