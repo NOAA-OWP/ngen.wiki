@@ -76,7 +76,7 @@ There are some special BMI formulation config parameters which are required in c
     * this is set/indicated using `uses_forcing_file` as described above
   * the BMI model's initialization config (i.e., `init_config` above) may define an analogous property, and the two should properly correspond in such cases
 * `registration_function`
-  * Name of the [bootstrapping pointer registration function](#additional-bootstrapping-function-needed) in the external module 
+  * Name of the [bootstrapping pointer registration function](https://github.com/NOAA-OWP/ngen/wiki/BMI-C#additional-bootstrapping-function-needed) in the external module 
   * required for BMI modules if the module's implemented function is not named `register_bmi` as discussed [here](#additional-bootstrapping-function-needed)
   * required for BMI modules that interface through C (i.e. C, C++, Fortran).
 * `python_type`
