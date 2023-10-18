@@ -210,5 +210,85 @@ In this case, we will consider `cat-11410` and `cat-11224` as our divides that w
 
 **Scenario**: We want to simulate land surface states using [Noah-MP-Modular](https://github.com/NOAA-OWP/noah-owp-modular) and pass the resulting outputs to [CFE](https://github.com/NOAA-OWP/cfe) across all catchments in our domain.
 
-> **Warning**
-> TODO
+*Requirements*:
+- Built NOAH-MP-Modular shared library, e.g. `/my_build_dir/noahmp/libsurface.so`
+- NOAH-MP initialization configuration files for each divide in the domain.
+- Built CFE shared library, e.g. `/my_build_dir/cfe/libcfe.so`
+- CFE initialization configuration files for each divide in the domain.
+
+<details>
+<summary><strong>Realization Configuration JSON</strong></summary>
+
+```json
+{
+  "global": {
+    "formulations": [
+      {
+        "name": "bmi_multi",
+        "params": {
+          "model_type_name": "bmi_noahmp_cfe",
+          "main_output_variable": "Q_OUT",
+          "modules": [
+            {
+              "name": "bmi_fortran",
+              "params": {
+                "model_type_name": "bmi_noahmp",
+                "library_file": "/my_build_dir/noahmp/libsurfacebmi.so",
+                "forcing_file": "",
+                "init_config": "/my_build_dir/noahmp-init-{{id}}.input",
+                "main_output_variable": "QINSUR",
+                "variables_names_map": {
+                  "PRCPNONC": "atmosphere_water__liquid_equivalent_precipitation_rate",
+                  "Q2": "atmosphere_air_water~vapor__relative_saturation",
+                  "SFCTMP": "land_surface_air__temperature",
+                  "UU": "land_surface_wind__x_component_of_velocity",
+                  "VV": "land_surface_wind__y_component_of_velocity",
+                  "LWDN": "land_surface_radiation~incoming~longwave__energy_flux",
+                  "SOLDN": "land_surface_radiation~incoming~shortwave__energy_flux",
+                  "SFCPRS": "land_surface_air__pressure"
+                },
+                "uses_forcing_file": false
+              }
+            },
+            {
+              "name": "bmi_c",
+              "params": {
+                "model_type_name": "bmi_cfe",
+                "library_file": "/my_build_dir/cfe/libcfe.so",
+                "init_config": "/my_build_dir/cfe/{{id}}_cfe_config.txt",
+                "registration_function": "register_bmi_cfe",
+                "main_output_variable": "Q_OUT",
+                "allow_exceed_end_time": true,
+                "uses_forcing_file": false,
+                "variables_names_map": {
+                  "water_potential_evaporation_flux": "ETRAN",
+                  "atmosphere_air_water~vapor__relative_saturation": "SPFH_2maboveground",
+                  "land_surface_air__temperature": "TMP_2maboveground",
+                  "land_surface_wind__x_component_of_velocity": "UGRD_10maboveground",
+                  "land_surface_wind__y_component_of_velocity": "VGRD_10maboveground",
+                  "land_surface_radiation~incoming~longwave__energy_flux": "DLWRF_surface",
+                  "land_surface_radiation~incoming~shortwave__energy_flux": "DSWRF_surface",
+                  "land_surface_air__pressure": "PRES_surface"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "forcing": {
+      "file_pattern": ".*{{id}}.*.csv",
+      "path": "/my_forcing_dir/",
+      "provider": "CsvPerFeature"
+    }
+  },
+  "catchments": {},
+  "time": {
+    "start_time": "2012-05-01 00:00:00",
+    "end_time": "2012-05-02 23:00:00",
+    "output_interval": 3600
+  }
+}
+```
+
+</details>
