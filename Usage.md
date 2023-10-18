@@ -9,7 +9,7 @@
 	1. Compiled shared libraries
 	2. Model initialization files, if necessary
 3. (If performing channel routing) A [[routing configuration file|Routing]] with reference to it in your realization configuration
-4. (If using MPI and partitioning) A partition configuration file
+4. (If using MPI and partitioning) A [[partition configuration file|partition‐generator]]
 
 ## Running
 Once you have the necessary prerequisites, all that's left is to call your `ngen` executable with the correct CLI arguments.
