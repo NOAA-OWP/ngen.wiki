@@ -107,10 +107,19 @@ Now, you can run `./cmake_build/ngen` to see the usage text.
 
 ## Testing
 
-If you'd like to run the unit testing suite, then you can additionally build the `test_unit` target:
+In order to facilitate streamlined and automated unit testing, `ngen` uses the [Google Test](https://github.com/google/googletest) framework. The code for Google Test is stored in a [Git Submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) in the `test` directory. The above instructions ensure that the Google Test submodule is updated, but if you need to update it specifically, you can do so by running the command:
+
+```
+git submodule update --init --recursive -- test/googletest
+```
+
+If you'd like to run `ngen`'s unit testing suite, then you can additionally build the `test_unit` target:
 
 ```sh
 cmake --build cmake_build -t test_unit -- -j $(nproc)
 ```
 
 Then, running `./cmake_build/test_unit` will execute `ngen`'s unit tests.
+
+> **Note**
+> For more information on the testing framework, see the [Testing README](https://github.com/NOAA-OWP/ngen/blob/master/test/README.md).
