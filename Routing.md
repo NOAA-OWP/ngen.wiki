@@ -34,6 +34,7 @@ The git submodule of t-route in `extern/t-route` is based off commit [6f8033b](h
 > **Potential Compilation Issues and Solutions:**
 >
 > <details><summary><em>NetCDF Fortran Error</em></summary>
+> <br/>
 >
 > If you are facing a NetCDF error that looks like
 > ```
@@ -51,6 +52,7 @@ The git submodule of t-route in `extern/t-route` is based off commit [6f8033b](h
 > </details>
 >
 > <details><summary><em>Cython 3.0.4 Error</em></summary>
+> <br/>
 >
 > If you are facing a Cython error that looks like
 > ```
