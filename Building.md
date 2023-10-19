@@ -21,35 +21,24 @@ This section describes the steps to build `ngen` from source.
 
 ### Ubuntu
 ```sh
-apt-get install \
-    build-essential \ # for gcc
-    cmake           \ # for cmake
-    libudunits2-dev   # for udunits2
+apt-get install build-essential cmake libudunits2-dev
 ```
+
 ### RHEL7
 ```sh
-yum install \
-    devtoolset-8 \ # for gcc 8
-    cmake \        # for cmake
-    udunits2-devel # for udunits2
-
+yum install devtoolset-8 cmake udunits2-devel
 # scl enable devtoolset-8 bash # enable to use gcc
 ```
+
 ### RHEL8
 ```sh
-dnf install \
-    gcc-toolset-8 \
-    cmake \
-    udunits2-devel
-
+dnf install gcc-toolset-8 cmake udunits2-devel
 # scl enable gcc-toolset-8 bash # enable to use gcc
 ```
+
 ### macOS
 ```sh
-brew install \
-    gcc \
-    cmake \
-    udunits
+brew install gcc cmake udunits
 ```
 
 ## Optional Dependencies
