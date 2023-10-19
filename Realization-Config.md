@@ -208,7 +208,7 @@ In this case, we will consider `cat-11410` and `cat-11224` as our divides that w
 
 ### Multi-BMI Configuration
 
-**Scenario**: We want to simulate land surface states using [Noah-MP-Modular](https://github.com/NOAA-OWP/noah-owp-modular) and pass the resulting outputs to [CFE](https://github.com/NOAA-OWP/cfe) across all catchments in our domain.
+**Scenario**: We want to simulate land surface states using [Noah-OWP-Modular](https://github.com/NOAA-OWP/noah-owp-modular) and pass the resulting outputs to [CFE](https://github.com/NOAA-OWP/cfe) across all catchments in our domain.
 
 *Requirements*:
 - Built NOAH-MP-Modular shared library, e.g. `/my_build_dir/noahmp/libsurface.so`
@@ -226,16 +226,16 @@ In this case, we will consider `cat-11410` and `cat-11224` as our divides that w
       {
         "name": "bmi_multi",
         "params": {
-          "model_type_name": "bmi_noahmp_cfe",
+          "model_type_name": "bmi_noahowp_cfe",
           "main_output_variable": "Q_OUT",
           "modules": [
             {
               "name": "bmi_fortran",
               "params": {
-                "model_type_name": "bmi_noahmp",
-                "library_file": "/my_build_dir/noahmp/libsurfacebmi.so",
+                "model_type_name": "bmi_noahowp",
+                "library_file": "/my_build_dir/noahowp/libsurfacebmi.so",
                 "forcing_file": "",
-                "init_config": "/my_build_dir/noahmp-init-{{id}}.input",
+                "init_config": "/my_build_dir/noahowp-init-{{id}}.input",
                 "main_output_variable": "QINSUR",
                 "variables_names_map": {
                   "PRCPNONC": "atmosphere_water__liquid_equivalent_precipitation_rate",
