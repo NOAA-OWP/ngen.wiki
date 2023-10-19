@@ -1,4 +1,4 @@
-## Prerequisites
+# Prerequisites
 
 1. A [subset](https://noaa-owp.github.io/hydrofabric/articles/05-subsetting.html) of the NOAA NextGen Hydrofabric in either GeoJSON or as a GeoPackage.
 
@@ -11,7 +11,7 @@
 3. (If performing channel routing) A [[routing configuration file|Routing]] with reference to it in your realization configuration
 4. (If using MPI and partitioning) A [[partition configuration file|partition‐generator]]
 
-## Running
+# Running
 Once you have the necessary prerequisites, all that's left is to call your `ngen` executable with the correct CLI arguments.
 
 ```
