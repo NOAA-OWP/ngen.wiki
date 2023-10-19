@@ -211,8 +211,8 @@ In this case, we will consider `cat-11410` and `cat-11224` as our divides that w
 **Scenario**: We want to simulate land surface states using [Noah-OWP-Modular](https://github.com/NOAA-OWP/noah-owp-modular) and pass the resulting outputs to [CFE](https://github.com/NOAA-OWP/cfe) across all catchments in our domain.
 
 *Requirements*:
-- Built NOAH-MP-Modular shared library, e.g. `/my_build_dir/noahmp/libsurface.so`
-- NOAH-MP initialization configuration files for each divide in the domain.
+- Built NOAH-OWP-Modular shared library, e.g. `/my_build_dir/noahowp/libsurface.so`
+- NOAH-OWP initialization configuration files for each divide in the domain.
 - Built CFE shared library, e.g. `/my_build_dir/cfe/libcfe.so`
 - CFE initialization configuration files for each divide in the domain.
 
