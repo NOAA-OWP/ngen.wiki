@@ -47,7 +47,7 @@ NGen builds are managed by the CMake build system.  To create a build configurat
 ```sh
 cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=OFF -DNGEN_WITH_BMI_FORTRAN:BOOL=ON
 ```
-This configures NGen to compile without Python support, and with Fortran BMI support, the which is needed for Noah-OWP respectively.  Note that Python support in particular must be explicitly set to `OFF` to deactivate it.
+This configures NGen to compile without Python support, and with Fortran BMI support, which is needed for Noah-OWP respectively.  Note that Python support in particular must be explicitly set to `OFF` to deactivate it.
 
 If you need Python, you can set it to `ON`, but you may need to create a local virtual environment directory at `.venv` and install `numpy`.
 
