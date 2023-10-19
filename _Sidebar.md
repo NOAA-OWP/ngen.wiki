@@ -22,6 +22,7 @@
 **Technical References**
 
 * [[Spatial Coupler]]
-* [Hydrofabric](https://noaa-owp.github.io/hydrofabric/articles/index.html)
 * [[Layers]]
+* [Hydrofabric](https://noaa-owp.github.io/hydrofabric/articles/index.html) ↗
+* [BMI Conventions](https://github.com/NOAA-OWP/ngen/blob/master/doc/BMIconventions.md) ↗
 
