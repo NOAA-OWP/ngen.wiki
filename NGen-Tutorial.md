@@ -34,6 +34,11 @@ For this tutorial, we are going to use several external components, and we need 
    make -C extern/noah-owp-modular/cmake_build
    cmake -B extern/evapotranspiration/cmake_build -S extern/evapotranspiration/evapotranspiration/
    make -C extern/evapotranspiration/cmake_build
+   pushd extern/sloth
+   git submodule update --init
+   popd
+   cmake -B extern/sloth/cmake_build -S extern/sloth
+   make -C extern/sloth/cmake_build
    ```
   - These examples are for convenience; depending on your realization configuration, you may not need to build all or any of theses.
   - What matters is that the external module location (meaning the shared library file path for C/C++/Fortran) matches the realization configuration.   
@@ -101,6 +106,12 @@ cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular &&
 make -C extern/noah-owp-modular/cmake_build &&
 cmake -B extern/evapotranspiration/cmake_build -S extern/evapotranspiration/evapotranspiration/
 make -C extern/evapotranspiration/cmake_build
+make -C extern/evapotranspiration/cmake_build
+pushd extern/sloth
+git submodule update --init
+popd
+cmake -B extern/sloth/cmake_build -S extern/sloth
+make -C extern/sloth/cmake_build
 cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi &&
 make -C extern/iso_c_fortran_bmi/cmake_build &&
 cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=ON -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON &&
