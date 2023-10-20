@@ -30,36 +30,50 @@ The git submodule of t-route in `extern/t-route` is based off commit [6f8033b](h
    ```
 3. Configure `ngen` with `-DNGEN_WITH_PYTHON=ON` and `-DNGEN_WITH_ROUTING=ON`, or run an already compiled executable of `ngen`.
 
-> **Warning**
-> **Potential Compilation Issues and Solutions:**
->
-> <details><summary><em>NetCDF Fortran Error</em></summary>
-> <br/>
->
-> If you are facing a NetCDF error that looks like
-> ```
-> Fatal Error: Cannot read module file 'netcdf.mod' opened at (1), because it was created by a different version of GNU Fortran
-> ```
-> Then this is due to a compiler version mismatch between `netcdf.mod` and the compiler version you are using to build `t-route`.
-> The primary way to resolve this is to rebuild the Fortran version of NetCDF using your current Fortran compiler (i.e. `gfortran`).
->
-> However, if you are working on a UCS machine, then a correctly compiled version of NetCDF should be located in `/usr/include`.
-> To use this version, you need to pass some environment variables to the subshell of `compiler.sh`:
-> ```sh
-> F90=gfortran NETCDF=/usr/include ./compiler.sh
-> ```
->
-> </details>
->
-> <details><summary><em>Cython 3.0.4 Error</em></summary>
-> <br/>
->
-> If you are facing a Cython error that looks like
-> ```
-> TypeError: performance_hint() missing 1 required positional argument: 'env'
-> ```
-> Then this is due to a Cython bug in 3.0.4. See [Cython#5771](https://github.com/cython/cython/issues/5771) for more information,
-> and [Cython#5773](https://github.com/cython/cython/pull/5773) for an incoming fix that should be available in Cython 3.0.5.
-> 
-> A workaround for now is to downgrade Cython to version 3.0.3.
 
+## Known Issues
+
+<details><summary><em>NetCDF Fortran Error</em></summary>
+<br/>
+
+If you are facing a NetCDF error that looks like
+```
+Fatal Error: Cannot read module file 'netcdf.mod' opened at (1), because it was created by a different version of GNU Fortran
+```
+Then this is due to a compiler version mismatch between `netcdf.mod` and the compiler version you are using to build `t-route`.
+The primary way to resolve this is to rebuild the Fortran version of NetCDF using your current Fortran compiler (i.e. `gfortran`).
+
+However, if you are working on a UCS machine, then a correctly compiled version of NetCDF should be located in `/usr/include`.
+To use this version, you need to pass some environment variables to the subshell of `compiler.sh`:
+```sh
+F90=gfortran NETCDF=/usr/include ./compiler.sh
+```
+
+</details>
+
+<details><summary><em>Cython 3.0.4 Error</em></summary>
+<br/>
+
+If you are facing a Cython error that looks like
+```
+TypeError: performance_hint() missing 1 required positional argument: 'env'
+```
+Then this is due to a Cython bug in 3.0.4. See [Cython#5771](https://github.com/cython/cython/issues/5771) for more information,
+and [Cython#5773](https://github.com/cython/cython/pull/5773) for an incoming fix that should be available in Cython 3.0.5.
+
+A workaround for now is to downgrade Cython to version 3.0.3.
+
+</details>
+
+<details><summary><em>Segmentation Fault</em></summary>
+<br/>
+
+One possible issue that can cause a segmentation fault when attempting to perform channel routing in `ngen` is
+when using `pyarrow >= 12.0.0`. For details, see [ngen#614](https://github.com/NOAA-OWP/t-route/issues/614).
+
+A solution to this is to downgrade pyarrow to 11.0.0 or lower:
+```
+pip install -U pyarrow==11.0.0
+```
+
+</details>
