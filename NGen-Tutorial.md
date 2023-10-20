@@ -32,6 +32,8 @@ For this tutorial, we are going to use several external components, and we need 
    make -C extern/topmodel/cmake_build
    cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular
    make -C extern/noah-owp-modular/cmake_build
+   cmake -B extern/evapotranspiration/cmake_build -S extern/evapotranspiration/evapotranspiration/
+   make -C extern/evapotranspiration/cmake_build
    ```
   - These examples are for convenience; depending on your realization configuration, you may not need to build all or any of theses.
   - What matters is that the external module location (meaning the shared library file path for C/C++/Fortran) matches the realization configuration.   
@@ -141,10 +143,13 @@ ngen <catchment_data_path> <catchment subset ids> <nexus_data_path> <nexus subse
 
 ## Running CFE
 
+### CFE with PET
+CFE requires a Potential EvapoTranspiration input.  This input needs to be supplied from some module.  We could use [SLoTH](https://github.com/noaa-owp/sloth) to prvoide a fake value to CFE, or we can use the [evapotranspiration](https://github.com/noaa-owp/evapotranspiration) BMI model to compute a real PET value. We will use the PET module built in the previous steps to supply values to CFE.
+
 The following commands create a space to store the simulation outputs
 and then links the relevant directories needed for forcing and libraries.
 Run `ngen`, pointing it to the hydrofabric files and selecting just cat-27 to run.  
-The [realization file](../data/example_realization_config_w_bmi_c__linux>.json) configures the relevant BMI settings required to connect to the CFE fomulation.  Note that there are two possible configs, one for linux and one for macos, since these two systems name shared library files slightly different. Pick the file based on your platform, and replace the `<linux/macos>` in the command below with just the name,
+The [realization file](../data/example_realization_config_w_bmi_c__lin_mac>.json) configures the relevant BMI settings required to connect to the CFE fomulation.  Note that there are two possible configs, one for linux and one for macos, since these two systems name shared library files slightly different. Pick the file based on your platform, and replace the `<linux/macos>` in the command below with just the name,
 e.g. `example_realization_config_w_bmi_c__linux.json`
 
 ```sh
