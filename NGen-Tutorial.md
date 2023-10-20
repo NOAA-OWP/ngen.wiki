@@ -113,12 +113,12 @@ make -C extern/test_bmi_fortran/cmake_build &&
 Get a quick coffee...Then you should see
 
 ```sh
-[       OK ] Bmi_Fortran_Formulation_Test.determine_model_time_offset_0_c (33 ms)
-[----------] 11 tests from Bmi_Fortran_Formulation_Test (520 ms total)
+[       OK ] Bmi_Fortran_Formulation_Test.determine_model_time_offset_0_c (16 ms)
+[----------] 11 tests from Bmi_Fortran_Formulation_Test (283 ms total)
 
 [----------] Global test environment tear-down
-[==========] 74 tests from 2 test suites ran. (676 ms total)
-[  PASSED  ] 74 tests.
+[==========] 90 tests from 2 test suites ran. (334 ms total)
+[  PASSED  ] 90 tests.
 ```
 
 Everything built correctly!
