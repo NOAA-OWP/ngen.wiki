@@ -52,11 +52,14 @@ For this tutorial, we are going to use several external components, and we need 
 ## Configuring the NGen build
 NGen builds are managed by the CMake build system.  To create a build configuration to compile NGen, use a command like the following (assumed to be run from within the ngen repo directory):
 ```sh
-cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=OFF -DNGEN_WITH_BMI_FORTRAN:BOOL=ON
+cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=OFF -DNGEN_WITH_BMI_FORTRAN:BOOL=ON -DUDUNITS_QUIET:BOOL=ON
 ```
+
 This configures NGen to compile without Python support, and with Fortran BMI support, which is needed for Noah-OWP respectively.  Note that Python support in particular must be explicitly set to `OFF` to deactivate it.
 
 If you need Python, you can set it to `ON`, but you may need to create a local virtual environment directory at `.venv` and install `numpy`.
+> **Note**
+> `-DUDUNITS_QUIET:BOOL=ON` will silence any unit conversion warnings that UDUnits emits
 
 Now we can compile NGen
 ```sh
