@@ -151,7 +151,7 @@ CFE requires a Potential EvapoTranspiration input.  This input needs to be suppl
 The following commands create a space to store the simulation outputs
 and then links the relevant directories needed for forcing and libraries.
 Run `ngen`, pointing it to the hydrofabric files and selecting just cat-27 to run.  
-The [realization file](../data/example_realization_config_w_bmi_c__lin_mac>.json) configures the relevant BMI settings required to connect to the CFE fomulation.  Note that there are two possible configs, one for linux and one for macos, since these two systems name shared library files slightly different. Pick the file based on your platform, and replace the `<linux/macos>` in the command below with just the name,
+The [realization file](../data/example_realization_config_w_bmi_c__lin_mac.json) configures the relevant BMI settings required to connect to the CFE fomulation.  Note that there are two possible configs, one for linux and one for macos, since these two systems name shared library files slightly different. Pick the file based on your platform, and replace the `<linux/macos>` in the command below with just the name,
 e.g. `example_realization_config_w_bmi_c__linux.json`
 
 ```sh
