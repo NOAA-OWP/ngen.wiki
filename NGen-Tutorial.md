@@ -361,10 +361,10 @@ ln -s ../data
 ln -s ../extern
 ```
 
-Copy the bmi fortran realization config to the directory:
+Copy the previous realization config to the directory:
 
 ```sh
-cp data/example_realization_config_w_bmi_c__<linux/macos>.json ./realization_config.json
+cp ../topmod/realization.json ./realization.json
 ```
 
 Now copy the namelist (model options) for Noah-OWP-Modular:
@@ -375,32 +375,52 @@ cp extern/noah-owp-modular/noah-owp-modular/run/namelist.input .
 
 Open the newly copied `namelist.input` file and modify the `parameter_dir` to include the path for the parameter tables. For this example, that is `./extern/noah-owp-modular/noah-owp-modular/parameters/`.
 
-Edit the config file `realization_config.json`, specifically the formulation for cat-27.
+Edit the config file `realization.json`, we will specify an override formulation for cat-27.
+We need to create the `"catchments": {}` key, and add our catchment specific formulations.  Add a comma after the `"time"` object and then add the following:
 
-Set the following variables to these values:
-- `"name": "bmi_fortran",`
-- `"model_type_name": "bmi_fortran_noahowp"`
-- `"library_file": "./extern/noah-owp-modular/cmake_build/libsurfacebmi.<dylib/so>"`
-- `"init_config": "namelist.input"`
-- `"main_output_variable": "QINSUR"`
-- `"registration_function": "register_bmi"`
-- And replace the entire `variables_names_map` with
-    ```json
-    "variables_names_map" : {
-        "PRCPNONC" : "atmosphere_water__liquid_equivalent_precipitation_rate",
-        "Q2" : "atmosphere_air_water~vapor__relative_saturation",
-        "SFCTMP" : "land_surface_air__temperature",
-        "UU" : "land_surface_wind__x_component_of_velocity",
-        "VV" : "land_surface_wind__y_component_of_velocity",
-        "LWDN" : "land_surface_radiation~incoming~longwave__energy_flux",
-        "SOLDN" : "land_surface_radiation~incoming~shortwave__energy_flux",
-        "SFCPRS" : "land_surface_air__pressure"
-    }
-    ```
+```json
+ "catchments":{
+        "cat-27":{
+            "formulations":[
+                {
+                    "name": "bmi_fortran",
+                    "params": {
+                        "model_type_name": "bmi_fortran_noahowp",
+                        "library_file": "./extern/noah-owp-modular/cmake_build/libsurfacebmi",
+                        "registration_function": "register_bmi",
+                        "init_config": "namelist.input",
+                        "main_output_variable": "QINSUR",
+                        "forcing_file": "",
+                        "allow_exceed_end_time": true,
+                        "uses_forcing_file": false,
+                        "variables_names_map" : {
+                            "PRCPNONC" : "atmosphere_water__liquid_equivalent_precipitation_rate",
+                            "Q2" : "atmosphere_air_water~vapor__relative_saturation",
+                            "SFCTMP" : "land_surface_air__temperature",
+                            "UU" : "land_surface_wind__x_component_of_velocity",
+                            "VV" : "land_surface_wind__y_component_of_velocity",
+                            "LWDN" : "land_surface_radiation~incoming~longwave__energy_flux",
+                            "SOLDN" : "land_surface_radiation~incoming~shortwave__energy_flux",
+                            "SFCPRS" : "land_surface_air__pressure"
+                        }
+                    }
+               }
+            ],
+            "forcing": {
+                "file_pattern": ".*{{id}}.*..csv",
+                "path": "./data/forcing/",
+                "provider": "CsvPerFeature"
+            }   
+        }
+    }       
+
+```
+
+Notice we also added a catchment specific forcing key to indicate the forcing data to use for this catchment.  We used the same file pattern and location as before, but we could also choose to point this catchment to a new source of forcing data if we wanted to.
 
 Now run the model
 ```sh
 ../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realization_config.json
 ```
 
-Once again, you can check the outputs in `cat-27.csv` and `nex-26_output.csv`.
+Check out the outputs produced, and you will see that `cat-27.csv` contains Noah-OWP-Modular output varialbes, whereas the other catchments contain topmodel outputs!  We have successfully run heterogenous model over our three example catchments!
