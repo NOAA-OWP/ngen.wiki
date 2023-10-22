@@ -5,7 +5,7 @@ We will use a terminal to download, compile, and run the NGen framework.
 
 # Building NGen
 
-A few dependencies are required to build and run NGen, those are documented in the [dependencies document](https://github.com/NOAA-OWP/ngen/blob/master/doc/DEPENDENCIES.md).  For this tutorial, the minium required depdnencies are C/C++ compiler, CMake, and Boost.  Additionally, to use the Fortran BMI adapter, a Fortran Compiler is required to to build the middleware, gfortran should be sufficient.
+A few dependencies are required to build and run NGen, those are documented in the [dependencies document](https://github.com/NOAA-OWP/ngen/blob/master/doc/DEPENDENCIES.md).  For this tutorial, the minimum required dependencies are C/C++ compiler, CMake, and Boost.  Additionally, to use the Fortran BMI adapter, a Fortran Compiler is required to to build the middleware, gfortran should be sufficient.
 
 The first step after ensuring your environment has the required dependencies is to clone the NGen repository.
 
@@ -40,7 +40,7 @@ For this tutorial, we are going to use several external components, and we need 
    cmake -B extern/sloth/cmake_build -S extern/sloth
    make -C extern/sloth/cmake_build
    ```
-  - These examples are for convenience; depending on your realization configuration, you may not need to build all or any of theses.
+  - These examples are for convenience; depending on your realization configuration, you may not need to build all or any of these.
   - What matters is that the external module location (meaning the shared library file path for C/C++/Fortran) matches the realization configuration.   
 3. To use the noah-owp-modular fortran library, we need to build the iso_c_fortran_bmi middleware
    ```sh
@@ -163,7 +163,7 @@ ngen <catchment_data_path> <catchment subset ids> <nexus_data_path> <nexus subse
 ## Running CFE
 
 ### CFE with PET
-CFE requires a Potential EvapoTranspiration input.  This input needs to be supplied from some module.  We could use [SLoTH](https://github.com/noaa-owp/sloth) to prvoide a fake value to CFE, or we can use the [evapotranspiration](https://github.com/noaa-owp/evapotranspiration) BMI model to compute a real PET value. We will use the PET module built in the previous steps to supply values to CFE.
+CFE requires a Potential EvapoTranspiration input.  This input needs to be supplied from some module.  We could use [SLoTH](https://github.com/noaa-owp/sloth) to provide a fake value to CFE, or we can use the [evapotranspiration](https://github.com/noaa-owp/evapotranspiration) BMI model to compute a real PET value. We will use the PET module built in the previous steps to supply values to CFE.
 
 The following commands create a space to store the simulation outputs
 and then links the relevant directories needed for forcing and libraries.
@@ -175,7 +175,7 @@ ln -s ../data
 ln -s ../extern
 ```
 
-The [realization file](https://github.com/NOAA-OWP/ngen/blob/master/data/example_realization_config_w_bmi_c__lin_mac.json) configures the relevant BMI settings required to connect to the CFE fomulation.  We will customize the realization file to configure CFE with PET, copy the following JSON to `realization.json` in your `cfe` directory.
+The [realization file](https://github.com/NOAA-OWP/ngen/blob/master/data/example_realization_config_w_bmi_c__lin_mac.json) configures the relevant BMI settings required to connect to the CFE formulation.  We will customize the realization file to configure CFE with PET, copy the following JSON to `realization.json` in your `cfe` directory.
 
 <details>
 <summary><strong>Realization Configuration JSON</strong></summary>
@@ -335,7 +335,7 @@ Once again, you can check the outputs in `cat-27.csv` and `nex-26_output.csv`.
 >**Note**
 >Comparing the `cat-*.csv` output file from the previous CFE model run, you will see the different model output variables from the two models being captured by ngen and written out.
 
-# Running a heterogenous simulation
+# Running a heterogeneous simulation
 So far, we have configured and run two different model formulations (CFE with PET and SLoTH, and Topmodel with PET).  We have applied these formulations in a global configuration, but we have only simulated a single catchment in our domain.  Next, we will run a formulation for the entire hydrofabric domain, then we will modify the configuration to run more than one formulation in the domain.
 
 ## Running the entire domain
@@ -352,7 +352,7 @@ Now inspecting the outfiles created, we will see `cat-27.csv` and `nex-26_output
 
 ## Running Noah-OWP-Modular on a specific catchment
 
-Now we will re-configure the realization to run a heterogenous model where `cat-27` runs a unique formulation.
+Now we will re-configure the realization to run a heterogeneous model where `cat-27` runs a unique formulation.
 
 Setup a space to run the model:
 ```sh
