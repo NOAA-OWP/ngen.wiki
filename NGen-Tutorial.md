@@ -179,6 +179,7 @@ The [realization file](https://github.com/NOAA-OWP/ngen/blob/master/data/example
 
 <details>
 <summary><strong>Realization Configuration JSON</strong></summary>
+
 ```json
 {
     "global": {
@@ -268,6 +269,7 @@ The [realization file](https://github.com/NOAA-OWP/ngen/blob/master/data/example
     }
 }
 ```
+
 </details>
 
 Finally, run `ngen`, pointing it to the hydrofabric files and selecting just cat-27 to run.
