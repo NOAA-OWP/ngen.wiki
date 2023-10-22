@@ -281,22 +281,24 @@ Finally, run `ngen`, pointing it to the hydrofabric files and selecting just cat
 Now you should see in your directory the outfiles `cat-27.csv` and `nex-26_output.csv`.  The `cat-27.csv` file contains a table
 of the model's `OUTPUT_VARS` for each time step.  `nex-26_output.csv` contains the nexus output, which is the modules `main_output_variable` (as defined in the realization configuration file).  This is currently multiplied by the catchments area (meters squared) as determined from the hydrofabric.
 
-Note, this is using a generic [config file](https://github.com/NOAA-OWP/ngen/blob/master/data/bmi/c/cat_27_bmi_config.txt) to initialize the model.
+> **Note**
+> This is using a generic [config file](https://github.com/NOAA-OWP/ngen/blob/master/data/bmi/c/cat_27_bmi_config.txt) to initialize the model.
 
 ## Running Topmodel
 
 For this model run, we will repeat the basic steps above:
 ```sh
+cd ..
 mkdir topmod
 cd topmod
 ln -s ../data
 ln -s ../extern
 ```
 
-But this time, we need to edit the config file, so copy it to this directory:
+We need to edit/create the config file we previously used, so copy it to this directory:
 
 ```sh
-cp data/example_realization_config_w_bmi_c__<linux/macos>.json ./realization_config.json
+cp ../cfe/realization.json ./realization.json
 ```
 
 Now copy some test data for topmodel
@@ -305,7 +307,14 @@ Now copy some test data for topmodel
 cp ./extern/topmodel/topmodel/data/* data
 ```
 
-Edit the config file `realization_config.json`, specifically the formulation for cat-27.
+Edit the config file `realization.json`, specifically the global configuration.
+In the `bmi_multi` `params` block, set the following variables to these values:
+- `"model_type_name": "bmi_multi_pet_topmodel"`
+- `"main_output_variable: "Qout"`
+
+We don't need the sloth module to run topmodel, so remove the first module in the `bmi_multi` modules list (the sloth module).
+We will continue to use PET module for providing PET values to topmodel.
+Finally, we can edit the last `bmi_multi` module to load topmodel.
 
 Set the following variables to these values:
 - `"model_type_name": "bmi_c_topmodel"`
@@ -318,15 +327,34 @@ Additionally, TOPMODEL writes its own output files unless specifically told not 
 
 Now run the model
 ```sh
-../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realization_config.json
+../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realization.json
 ```
 
 Once again, you can check the outputs in `cat-27.csv` and `nex-26_output.csv`.
 
-## Running Noah-OWP-Modular
+>**Note**
+>Comparing the `cat-*.csv` output file from the previous CFE model run, you will see the different model output variables from the two models being captured by ngen and written out.
+
+# Running a heterogenous simulation
+So far, we have configured and run two different model formulations (CFE with PET and SLoTH, and Topmodel with PET).  We have applied these formulations in a global configuration, but we have only simulated a single catchment in our domain.  Next, we will run a formulation for the entire hydrofabric domain, then we will modify the configuration to run more than one formulation in the domain.
+
+## Running the entire domain
+
+In our `topmodel` working directory, we will run `ngen` again, this time on the entire domain.
+
+```sh
+../cmake_build/ngen data/catchment_data.geojson all data/nexus_data.geojson all realization.json
+```
+>**Note**
+>Now we are asking `ngen` to run "all" catchments and associated nexuses, instead of a a subset of they hydrofabric.
+
+Now inspecting the outfiles created, we will see `cat-27.csv` and `nex-26_output.csv` as before, as well as `cat-52.csv`, `cat-67.csv`, `nex-34_output.csv`, and `nex-68_output.csv`.
+
+## Running Noah-OWP-Modular on a specific catchment
 
 Setup a space to run the model:
 ```sh
+cd ..
 mkdir noahowp
 cd noahowp
 ln -s ../data
