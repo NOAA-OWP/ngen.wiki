@@ -346,7 +346,7 @@ In our `topmodel` working directory, we will run `ngen` again, this time on the 
 ../cmake_build/ngen data/catchment_data.geojson all data/nexus_data.geojson all realization.json
 ```
 >**Note**
->Now we are asking `ngen` to run "all" catchments and associated nexuses, instead of a a subset of they hydrofabric.
+>Now we are asking `ngen` to run "all" catchments and associated nexuses, instead of a subset of the hydrofabric.
 
 Now inspecting the outfiles created, we will see `cat-27.csv` and `nex-26_output.csv` as before, as well as `cat-52.csv`, `cat-67.csv`, `nex-34_output.csv`, and `nex-68_output.csv`.
 
