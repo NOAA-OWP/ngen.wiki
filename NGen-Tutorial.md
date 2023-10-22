@@ -60,6 +60,7 @@ This configures NGen to compile without Python support, and with Fortran BMI sup
 If you need Python, you can set it to `ON`, but you may need to create a local virtual environment directory at `.venv` and install `numpy`.
 > **Note**
 > `-DUDUNITS_QUIET:BOOL=ON` will silence any unit conversion warnings that UDUnits emits
+
 > **Note**
 > `-DNGEN_WITH_SQLITE:BOOL=ON` will enable support to directly read/use geopackage hydrofabrics
 
