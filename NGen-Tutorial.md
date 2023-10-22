@@ -422,7 +422,7 @@ Notice we also added a catchment specific forcing key to indicate the forcing da
 
 Now run the model
 ```sh
-../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realization_config.json
+../cmake_build/ngen data/catchment_data.geojson all data/nexus_data.geojson all realization.json
 ```
 
 Check out the outputs produced, and you will see that `cat-27.csv` contains Noah-OWP-Modular output variables, whereas the other catchments contain topmodel outputs!  We have successfully run a heterogenous model over our three example catchments!
