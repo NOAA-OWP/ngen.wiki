@@ -352,6 +352,8 @@ Now inspecting the outfiles created, we will see `cat-27.csv` and `nex-26_output
 
 ## Running Noah-OWP-Modular on a specific catchment
 
+Now we will re-configure the realization to run a heterogenous model where `cat-27` runs a unique formulation.
+
 Setup a space to run the model:
 ```sh
 cd ..
@@ -423,4 +425,4 @@ Now run the model
 ../cmake_build/ngen data/catchment_data.geojson cat-27 data/nexus_data.geojson nex-26 realization_config.json
 ```
 
-Check out the outputs produced, and you will see that `cat-27.csv` contains Noah-OWP-Modular output varialbes, whereas the other catchments contain topmodel outputs!  We have successfully run heterogenous model over our three example catchments!
+Check out the outputs produced, and you will see that `cat-27.csv` contains Noah-OWP-Modular output variables, whereas the other catchments contain topmodel outputs!  We have successfully run a heterogenous model over our three example catchments!
