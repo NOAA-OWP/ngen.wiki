@@ -78,7 +78,7 @@ Now, to represent these components in JSON, we provide the following (pseudo) sc
 
 ### Units of Work / Area of Interest
 
-Each of these scenarios will use the same [hydrofabric](https://noaa-owp.github.io/hydrofabric/articles/04-data-model-deep-dive.html) data source, representing [Gage 01073000](https://waterdata.usgs.gov/monitoring-location/01073000/). This example contains the following network:
+Each of these scenarios will use the same [hydrofabric](https://noaa-owp.github.io/hydrofabric/articles/04-data-model-deep-dive.html) data source, representing [Gage 01073000](https://waterdata.usgs.gov/monitoring-location/01073000/). The GeoPackage file corresponding to this example is located in `data/gage_01073000` in the repository. This example contains the following network:
 
 ```mermaid
 graph LR;
