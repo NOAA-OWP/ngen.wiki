@@ -58,10 +58,10 @@ cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=OFF -DNGEN_WITH_BMI_FORTRAN:BO
 This configures NGen to compile without Python support, and with Fortran BMI support, which is needed for Noah-OWP respectively.  Note that Python support in particular must be explicitly set to `OFF` to deactivate it.
 
 If you need Python, you can set it to `ON`, but you may need to create a local virtual environment directory at `.venv` and install `numpy`.
-> **Note**
+> [!TIP]
 > `-DUDUNITS_QUIET:BOOL=ON` will silence any unit conversion warnings that UDUnits emits
 
-> **Note**
+> [!TIP]
 > `-DNGEN_WITH_SQLITE:BOOL=ON` will enable support to directly read/use geopackage hydrofabrics
 
 Now we can compile NGen
@@ -144,7 +144,7 @@ Get a quick coffee...Then you should see
 
 Everything built correctly!
 
-> **Important**
+> [!IMPORTANT]
 > For a more information on the `ngen` build process, see [[Building]].
 
 # Running Formulations with NGen
@@ -154,10 +154,10 @@ Now that NGen is compiled, we can run some simple formulation tests.  The input 
 ngen <catchment_data_path> <catchment subset ids> <nexus_data_path> <nexus subset ids> <realization_config_path>
 ```
 
-> **Important**
+> [!IMPORTANT]
 > For a more information on `ngen` usage, see [[Usage]].
 
-> **Important**
+> [!IMPORTANT]
 > For a more information on `ngen`'s use of formulations/BMI, see [[Formulations and BMI]].
 
 ## Running CFE
@@ -281,7 +281,7 @@ Finally, run `ngen`, pointing it to the hydrofabric files and selecting just cat
 Now you should see in your directory the outfiles `cat-27.csv` and `nex-26_output.csv`.  The `cat-27.csv` file contains a table
 of the model's `OUTPUT_VARS` for each time step.  `nex-26_output.csv` contains the nexus output, which is the modules `main_output_variable` (as defined in the realization configuration file).  This is currently multiplied by the catchments area (meters squared) as determined from the hydrofabric.
 
-> **Note**
+> [!NOTE]
 > This is using a generic [config file](https://github.com/NOAA-OWP/ngen/blob/master/data/bmi/c/cat_27_bmi_config.txt) to initialize the model.
 
 ## Running Topmodel
@@ -332,8 +332,8 @@ Now run the model
 
 Once again, you can check the outputs in `cat-27.csv` and `nex-26_output.csv`.
 
->**Note**
->Comparing the `cat-*.csv` output file from the previous CFE model run, you will see the different model output variables from the two models being captured by ngen and written out.
+> [!NOTE]
+> Comparing the `cat-*.csv` output file from the previous CFE model run, you will see the different model output variables from the two models being captured by ngen and written out.
 
 # Running a heterogeneous simulation
 So far, we have configured and run two different model formulations (CFE with PET and SLoTH, and Topmodel with PET).  We have applied these formulations in a global configuration, but we have only simulated a single catchment in our domain.  Next, we will run a formulation for the entire hydrofabric domain, then we will modify the configuration to run more than one formulation in the domain.
@@ -345,8 +345,8 @@ In our `topmodel` working directory, we will run `ngen` again, this time on the 
 ```sh
 ../cmake_build/ngen data/catchment_data.geojson all data/nexus_data.geojson all realization.json
 ```
->**Note**
->Now we are asking `ngen` to run "all" catchments and associated nexuses, instead of a subset of the hydrofabric.
+> [!NOTE]
+> Now we are asking `ngen` to run "all" catchments and associated nexuses, instead of a subset of the hydrofabric.
 
 Now inspecting the outfiles created, we will see `cat-27.csv` and `nex-26_output.csv` as before, as well as `cat-52.csv`, `cat-67.csv`, `nex-34_output.csv`, and `nex-68_output.csv`.
 
