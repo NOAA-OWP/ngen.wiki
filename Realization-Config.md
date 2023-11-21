@@ -14,12 +14,12 @@
 
 The **realization configuration file** is a user-defined JSON file representing the unit(s) of work for a model engine run. A **unit of work** for model engine is represented by a conceptual *catchment*, particularly the geographical boundary of a catchment: its *divide*.
 
-> **Note**
+> [!TIP]
 > We can also think of a unit of work as an [area or region of interest](https://en.wikipedia.org/wiki/Region_of_interest).
 
 Each unit of work is associated to a specific *type of work* - a **formulation** - that wraps a model implementation in a supported programming language. These formulations are dynamically loaded "plug-ins" specified in the realization configuration file.
 
-> **Note**
+> [!NOTE]
 > For information on defining formulations or modeling, refer to [[Formulations and BMI]].
 
 This representation of work aims to align with the overarching goal of model engine, and the NextGen Framework as a whole, of *hetereogenous modeling*, such that different types of work can be applied to units of work on an individual basis.
@@ -70,7 +70,7 @@ Now, to represent these components in JSON, we provide the following (pseudo) sc
 }
 ```
 
-> **Note**
+> [!NOTE]
 >
 > The `<single-bmi>` and `<multi-bmi>` reference schemas are located in the [[Formulations and BMI]] documentation.
 
