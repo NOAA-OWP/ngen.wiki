@@ -2,7 +2,7 @@
 
 This section describes the steps to build `ngen` from source.
 
-> **Important**
+> [!CAUTION]
 > `ngen` does not support building on Windows or with MSVC.
 
 ## Required Dependencies
@@ -16,7 +16,7 @@ This section describes the steps to build `ngen` from source.
 - UDUNITS
 - Boost (≥1.72.0)
 
-> **Note**
+> [!NOTE]
 > Only Boost headers are required. As a result, we will vendor in a copy of 1.72.0 after cloning the `ngen` repository. Package managers typically support installing a system-wide version of Boost, and that will be okay as long as the installed version is at least 1.72.0.
 
 ### Ubuntu
@@ -66,7 +66,7 @@ Update git submodules:
 git submodule update --init --recursive
 ```
 
-> **Note**
+> [!TIP]
 > If you do not have a system Boost installation, then you can vendor 1.72.0:
 > 
 > ```sh
@@ -95,7 +95,7 @@ cmake \
     -S .
 ```
 
-> **Warning**
+> [!WARNING]
 > If you are reading through `ngen` documentation, you may come across CMake configuration options that resemble `NGEN_ACTIVATE_PYTHON` or `UDUNITS_ACTIVE`. These options will work in place of the corresponding `NGEN_WITH_*` option, however, they are deprecated and will output a depreciation warning on build. See the root [CMakeLists](https://github.com/NOAA-OWP/ngen/blob/master/CMakeLists.txt#L58-L66) for options that are considered deprecated.
 
 Build the `ngen` executable:
@@ -121,5 +121,5 @@ cmake --build cmake_build -t test_unit -- -j $(nproc)
 
 Then, running `./cmake_build/test_unit` will execute `ngen`'s unit tests.
 
-> **Note**
+> [!NOTE]
 > For more information on the testing framework, see the [Testing README](https://github.com/NOAA-OWP/ngen/blob/master/test/README.md).
