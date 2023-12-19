@@ -105,6 +105,24 @@ cmake --build cmake_build -t ngen -- -j $(nproc)
 
 Now, you can run `./cmake_build/ngen` to see the usage text.
 
+## Additional Considerations
+
+### Using Intel MPI
+
+If using Intel MPI version 2021.x, ensure that the MPI environment variables script is sourced into your environment before configuring with CMake. For example, `source /path/to/intel-oneapi/mpi/latest/env/vars.sh`. This script adds necessary paths to environment variables like `LD_LIBRARY_PATH`. If this is not done beforehand, you may encounter a CMake error similar to:
+
+```
+...
+
+-- Could NOT find MPI_C (missing: MPI_C_WORKS) 
+-- Could NOT find MPI_CXX (missing: MPI_CXX_WORKS) 
+-- Configuring incomplete, errors occurred!
+CMake Error at /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
+  Could NOT find MPI (missing: MPI_C_FOUND MPI_CXX_FOUND)
+
+...
+```
+
 ## Testing
 
 In order to facilitate streamlined and automated unit testing, `ngen` uses the [Google Test](https://github.com/google/googletest) framework. The code for Google Test is stored in a [Git Submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) in the `test` directory. The above instructions ensure that the Google Test submodule is updated, but if you need to update it specifically, you can do so by running the command:
