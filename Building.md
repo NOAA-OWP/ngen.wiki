@@ -14,10 +14,10 @@ This section describes the steps to build `ngen` from source.
 	- IntelLLVM (`icx`/`icpx`)
 - CMake (≥3.17)
 - UDUNITS
-- Boost (≥1.72.0)
+- Boost (≥1.79.0)
 
 > [!NOTE]
-> Only Boost headers are required. As a result, we will vendor in a copy of 1.72.0 after cloning the `ngen` repository. Package managers typically support installing a system-wide version of Boost, and that will be okay as long as the installed version is at least 1.72.0.
+> Only Boost headers are required. As a result, we will vendor in a copy of 1.79.0 after cloning the `ngen` repository. Package managers typically support installing a system-wide version of Boost, and that will be okay as long as the installed version is at least 1.79.0.
 
 ### Ubuntu
 ```sh
@@ -67,15 +67,15 @@ git submodule update --init --recursive
 ```
 
 > [!TIP]
-> If you do not have a system Boost installation, then you can vendor 1.72.0:
+> If you do not have a system Boost installation, then you can vendor 1.79.0:
 > 
 > ```sh
-> wget https://boostorg.jfrog.io/artifactory/main/release/1.72.0/source/boost_1_72_0.tar.gz
-> tar -xvf boost_1_72_0.tar.gz
+> wget https://boostorg.jfrog.io/artifactory/main/release/1.79.0/source/boost_1_79_0.tar.gz
+> tar -xvf boost_1_79_0.tar.gz
 > ```
 > 
-> This will download Boost 1.72.0 into your current directory, then untar it as `boost_1_72_0/`.
-> To use this directory when building `ngen`, add `-DBOOST_ROOT=boost_1_72_0/` to the command-line options below.
+> This will download Boost 1.79.0 into your current directory, then untar it as `boost_1_79_0/`.
+> To use this directory when building `ngen`, add `-DBOOST_ROOT=boost_1_79_0/` to the command-line options below.
 > If you need to *force* this vendored copy to be used, then add `-DBoost_NO_BOOST_CMAKE:BOOL=ON` as well.
 
 Create an [out-of-source](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Getting%20Started.html#directory-structure) build with any required options set:
