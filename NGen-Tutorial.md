@@ -110,8 +110,7 @@ cmake -B extern/topmodel/cmake_build -S extern/topmodel &&
 make -C extern/topmodel/cmake_build && 
 cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular && 
 make -C extern/noah-owp-modular/cmake_build &&
-cmake -B extern/evapotranspiration/cmake_build -S extern/evapotranspiration/evapotranspiration/
-make -C extern/evapotranspiration/cmake_build
+cmake -B extern/evapotranspiration/cmake_build -S extern/evapotranspiration/evapotranspiration &&
 make -C extern/evapotranspiration/cmake_build
 pushd extern/sloth
 git submodule update --init
