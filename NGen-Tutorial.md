@@ -21,7 +21,7 @@ For this tutorial, we are going to use several external components, and we need 
 
 1. First, make sure all the project submodules have been retrieved/updated.
    ```sh
-   git submodule update --init 
+   git submodule update --init --recursive
    ```
   - It is possible to do this for an individual submodule as well, by appending `-- <submodule_path>` to the above command.  The submodules paths can be found in the `.gitmodules` file.
 2. Obtain any needed external BMI modules.  Several external modules have had configurations to build shared library files added within the ngen repo.  Those can be built using the following commands (note on some systems you may need to use `cmake3` instead of `cmake`).
