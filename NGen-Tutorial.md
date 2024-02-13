@@ -26,7 +26,7 @@ For this tutorial, we are going to use several external components, and we need 
   - It is possible to do this for an individual submodule as well, by appending `-- <submodule_path>` to the above command.  The submodules paths can be found in the `.gitmodules` file.
 2. Obtain any needed external BMI modules.  Several external modules have had configurations to build shared library files added within the ngen repo.  Those can be built using the following commands (note on some systems you may need to use `cmake3` instead of `cmake`).
    ```sh
-   cmake -B extern/cfe/cmake_build -S extern/cfe
+   cmake -B extern/cfe/cmake_build -S extern/cfe/cfe/ -DNGEN=ON
    make -C extern/cfe/cmake_build
    cmake -B extern/topmodel/cmake_build -S extern/topmodel
    make -C extern/topmodel/cmake_build
@@ -34,9 +34,6 @@ For this tutorial, we are going to use several external components, and we need 
    make -C extern/noah-owp-modular/cmake_build
    cmake -B extern/evapotranspiration/cmake_build -S extern/evapotranspiration/evapotranspiration/
    make -C extern/evapotranspiration/cmake_build
-   pushd extern/sloth
-   git submodule update --init
-   popd
    cmake -B extern/sloth/cmake_build -S extern/sloth
    make -C extern/sloth/cmake_build
    ```
