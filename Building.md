@@ -81,6 +81,7 @@ git submodule update --init --recursive
 Create an [out-of-source](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Getting%20Started.html#directory-structure) build with any required options set:
 ```sh
 cmake \
+    -DNetCDF_ROOT=<Directory_to_NetCDF>    \ # Directory that contain <include> and <lib> for NetCDF package
     -DNGEN_WITH_MPI:BOOL=OFF         \ # Enable MPI
     -DNGEN_WITH_NETCDF:BOOL=ON       \ # Enable NetCDF
     -DNGEN_WITH_SQLITE:BOOL=OFF      \ # Enable SQLite
