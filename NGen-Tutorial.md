@@ -104,7 +104,7 @@ Then run
 git clone https://github.com/noaa-owp/ngen &&
 cd ngen &&
 git submodule update --init &&
-cmake -B extern/cfe/cmake_build -S extern/cfe && 
+cmake -B extern/cfe/cmake_build -S extern/cfe/cfe/ -DNGEN=ON && 
 make -C extern/cfe/cmake_build && 
 cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
 make -C extern/topmodel/cmake_build && 
