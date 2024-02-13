@@ -70,8 +70,8 @@ git submodule update --init --recursive
 > If you do not have a system Boost installation, then you can vendor 1.79.0:
 > 
 > ```sh
-> wget https://boostorg.jfrog.io/artifactory/main/release/1.79.0/source/boost_1_79_0.tar.gz
-> tar -xvf boost_1_79_0.tar.gz
+> curl -L -o boost_1_79_0.tar.bz2 https://sourceforge.net/projects/boost/files/boost/1.79.0/boost_1_79_0.tar.bz2/download
+> tar xjf boost_1_79_0.tar.bz2
 > ```
 > 
 > This will download Boost 1.79.0 into your current directory, then untar it as `boost_1_79_0/`.
