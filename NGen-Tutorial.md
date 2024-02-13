@@ -76,7 +76,7 @@ To test the BMI features, we need to build the external test models
 ```sh
    cmake -B extern/test_bmi_c/cmake_build -S extern/test_bmi_c
    make -C extern/test_bmi_c/cmake_build
-   cmake -B extern/test_bmi_fortran/cmake_build -S extern/test_bmi_fortran
+   cmake -B extern/test_bmi_fortran/cmake_build -S extern/test_bmi_fortran -DNGEN_IS_MAIN_PROJECT=ON
    make -C extern/test_bmi_fortran/cmake_build
 ```
 
