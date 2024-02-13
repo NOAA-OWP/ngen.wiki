@@ -132,13 +132,13 @@ In order to facilitate streamlined and automated unit testing, `ngen` uses the [
 git submodule update --init --recursive -- test/googletest
 ```
 
-If you'd like to run `ngen`'s unit testing suite, then you can additionally build the `test_unit` target:
+If you'd like to run `ngen`'s unit testing suite, then you can additionally build the `test_unit` target. Before running the following command, it is reminded that in the configuration step described in the ```Building``` section, you need to set the option ```-DNGEN_WITH_TESTS:BOOL=ON```, then run:
 
 ```sh
 cmake --build cmake_build -t test_unit -- -j $(nproc)
 ```
 
-Then, running `./cmake_build/test_unit` will execute `ngen`'s unit tests.
+Then, running `./cmake_build/test/test_unit` will execute `ngen`'s unit tests.
 
 > [!NOTE]
 > For more information on the testing framework, see the [Testing README](https://github.com/NOAA-OWP/ngen/blob/master/test/README.md).
