@@ -30,7 +30,7 @@ For this tutorial, we are going to use several external components, and we need 
    make -C extern/cfe/cmake_build
    cmake -B extern/topmodel/cmake_build -S extern/topmodel
    make -C extern/topmodel/cmake_build
-   cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular
+   cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular -DNGEN_IS_MAIN_PROJECT=ON
    make -C extern/noah-owp-modular/cmake_build
    cmake -B extern/evapotranspiration/cmake_build -S extern/evapotranspiration/evapotranspiration/
    make -C extern/evapotranspiration/cmake_build
@@ -100,12 +100,12 @@ Then run
 ```sh
 git clone https://github.com/noaa-owp/ngen &&
 cd ngen &&
-git submodule update --init &&
+git submodule update --init --recursive &&
 cmake -B extern/cfe/cmake_build -S extern/cfe/cfe/ -DNGEN=ON && 
 make -C extern/cfe/cmake_build && 
 cmake -B extern/topmodel/cmake_build -S extern/topmodel && 
 make -C extern/topmodel/cmake_build && 
-cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular && 
+cmake -B extern/noah-owp-modular/cmake_build -S extern/noah-owp-modular -DNGEN_IS_MAIN_PROJECT=ON && 
 make -C extern/noah-owp-modular/cmake_build &&
 cmake -B extern/evapotranspiration/cmake_build -S extern/evapotranspiration/evapotranspiration &&
 make -C extern/evapotranspiration/cmake_build &&
@@ -113,7 +113,7 @@ cmake -B extern/sloth/cmake_build -S extern/sloth &&
 make -C extern/sloth/cmake_build &&
 cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi &&
 make -C extern/iso_c_fortran_bmi/cmake_build &&
-cmake -B cmake_build -S . -DNGEN_ACTIVATE_PYTHON:BOOL=ON -DBMI_C_LIB_ACTIVE:BOOL=ON -DBMI_FORTRAN_ACTIVE:BOOL=ON &&
+cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=ON -DNGEN_WITH_BMI_C:BOOL=ON -DNGEN_WITH_BMI_FORTRAN:BOOL=ON &&
 make -j 8 -C cmake_build &&
 cmake -B extern/test_bmi_c/cmake_build -S extern/test_bmi_c && 
 make -C extern/test_bmi_c/cmake_build && 
