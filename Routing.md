@@ -42,6 +42,7 @@ Fatal Error: Cannot read module file 'netcdf.mod' opened at (1), because it was 
 ```
 Then this is due to a compiler version mismatch between `netcdf.mod` and the compiler version you are using to build `t-route`.
 The primary way to resolve this is to rebuild the Fortran version of NetCDF using your current Fortran compiler (i.e. `gfortran`).
+If your NetCDF is installed in a non-standard location, you may need set the path to it in the compiler.sh file, which is explained in the file.
 
 However, if you are working on a UCS machine, then a correctly compiled version of NetCDF should be located in `/usr/include`.
 To use this version, you need to pass some environment variables to the subshell of `compiler.sh`:
