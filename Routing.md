@@ -6,9 +6,10 @@ In addition to general modeling, model engine also supports integrating with [t-
 2. `t-route` must be installed in either the system-wide Python packages, or a virtual environment.
 3. The realization configuration file used must include the `routing` key in the document root, and a YAML routing configuration file is required.
 
-> [!TIPS]
+> [!TIP]
 > You can find examples of routing configuration files in the [t-route repository](https://github.com/NOAA-OWP/t-route/blob/master/test/LowerColorado_TX/test_AnA.yaml).
 
+> [!TIP]
 > More detailed documentation on building `t-route` for `ngen` is described in `ngen` [documentation](https://github.com/NOAA-OWP/ngen/blob/master/doc/PYTHON_ROUTING.md).
 
 With these requirements met, compiling and running `ngen` will automatically perform channel routing.
