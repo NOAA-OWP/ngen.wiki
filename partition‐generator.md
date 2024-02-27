@@ -3,7 +3,7 @@
 The Ngen Partition Generator is a tool designed to create. a partition table from a set of hydrofabric nexuses and catchments. This partition file allows parallel execution of the model framework. The partition process also can allow only a subset of catchments or nexuses to used in a parallel run.
 
 ### Tool Syntax
-In all command line examples below, `<catchment-datafile>` and `<nexus-datafile>` can both be replaced with `geopackage-datafile>`. They will run the same way and generate the correct partition file.
+In all command line examples below, `<catchment-datafile>` and `<nexus-datafile>`, or `example-catchments` and `example_nexuses` can both be replaced with `<geopackage-datafile>`. They will run the same way and generate the correct partition file.
  
 The Partition Generator is a command line tool with the following syntax:
 
