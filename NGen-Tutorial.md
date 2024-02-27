@@ -49,7 +49,7 @@ For this tutorial, we are going to use several external components, and we need 
 ## Configuring the NGen build
 NGen builds are managed by the CMake build system.  To create a build configuration to compile NGen, use a command like the following (assumed to be run from within the ngen repo directory):
 ```sh
-cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=OFF -DNGEN_WITH_BMI_FORTRAN:BOOL=ON -DUDUNITS_QUIET:BOOL=ON -DNGEN_WITH_TESTS:BOOL=ON
+cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=OFF -DNGEN_WITH_BMI_FORTRAN:BOOL=ON -DUDUNITS_QUIET:BOOL=ON
 ```
 
 This configures NGen to compile without Python support, and with Fortran BMI support, which is needed for Noah-OWP respectively.  Note that Python support in particular must be explicitly set to `OFF` to deactivate it.
@@ -68,20 +68,19 @@ make -j 8 -C cmake_build
 
 ## Testing the NGen build
 Before continuing, it might be a good idea to run the unit tests for NGen.
-To test the BMI features, we need to build the external test models
+By default, `NGEN_WITH_TESTS:BOOL=ON` the unit tests are built automatically, so you can do:
 
 ```sh
-   cmake -B extern/test_bmi_c/cmake_build -S extern/test_bmi_c
-   make -C extern/test_bmi_c/cmake_build
-   cmake -B extern/test_bmi_fortran/cmake_build -S extern/test_bmi_fortran -DNGEN_IS_MAIN_PROJECT=ON
-   make -C extern/test_bmi_fortran/cmake_build
+ls cmake_build/test
 ```
+
+to see what unit test executable are built, the run the tests, such as. 
 
 ```sh
 ./cmake_build/test/test_unit
 ```
 
-Then we can test BMI integration
+and the BMI integration tests
 
 ```sh
 ./cmake_build/test/test_bmi_c
