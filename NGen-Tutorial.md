@@ -112,7 +112,7 @@ cmake -B extern/sloth/cmake_build -S extern/sloth &&
 make -C extern/sloth/cmake_build &&
 cmake -B extern/iso_c_fortran_bmi/cmake_build -S extern/iso_c_fortran_bmi &&
 make -C extern/iso_c_fortran_bmi/cmake_build &&
-cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=ON -DNGEN_WITH_BMI_C:BOOL=ON -DNGEN_WITH_BMI_FORTRAN:BOOL=ON -DNGEN_WITH_TESTS:BOOL=ON &&
+cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=ON -DNGEN_WITH_BMI_C:BOOL=ON -DNGEN_WITH_BMI_FORTRAN:BOOL=ON &&
 make -j 8 -C cmake_build &&
 cmake -B extern/test_bmi_c/cmake_build -S extern/test_bmi_c && 
 make -C extern/test_bmi_c/cmake_build &&
