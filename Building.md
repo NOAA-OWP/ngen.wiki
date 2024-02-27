@@ -78,7 +78,7 @@ git submodule update --init --recursive
 > To use this directory when building `ngen`, add `-DBOOST_ROOT=boost_1_79_0/` to the command-line options below.
 > If you need to *force* this vendored copy to be used, then add `-DBoost_NO_BOOST_CMAKE:BOOL=ON` as well.
 
-Create an [out-of-source](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Getting%20Started.html#directory-structure) build with any required options set:
+Create an [out-of-source](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Getting%20Started.html#directory-structure) build with any required options set, it allows you to automatically build the submodule libraries (you will need to remove the comments):
 ```sh
 cmake \
     -DNetCDF_ROOT=<Directory_to_NetCDF>    \ # Directory that contain <include> and <lib> for NetCDF package
