@@ -8,6 +8,7 @@ In addition to general modeling, model engine also supports integrating with [t-
 
 > [!TIP]
 > You can find examples of routing configuration files in the [t-route repository](https://github.com/NOAA-OWP/t-route/blob/master/test/LowerColorado_TX/test_AnA.yaml).
+> More detailed documentation on building `t-route` for `ngen` is described in `ngen` [documentation](https://github.com/NOAA-OWP/ngen/blob/master/doc/PYTHON_ROUTING.md).
 
 With these requirements met, compiling and running `ngen` will automatically perform channel routing.
 
