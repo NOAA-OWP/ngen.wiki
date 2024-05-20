@@ -30,6 +30,7 @@ make -C extern/noah-owp-modular/cmake_build
 cmake -B extern/sloth/cmake_build -S extern/sloth
 make -C extern/sloth/cmake_build
 cmake -B extern/evapotranspiration/cmake_build -S extern/evapotranspiration/evapotranspiration/
+make -C extern/evapotranspiration/cmake_build
 ```
 
 # Setup python enviornment and python modules used
