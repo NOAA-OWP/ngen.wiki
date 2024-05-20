@@ -1,8 +1,11 @@
 **[[Home]]**
 
+**Tutorial**
+* [[Quickstart|NGen-Tutorial]]
+* [[Parallel Execution|Parallel-Execution-Tutorial]]
+
 **Getting Started**
 
-* [[Quickstart|NGen-Tutorial]]
 * [[Building]]
 * [[Usage]]
 * [[Testing]]
