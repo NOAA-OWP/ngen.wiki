@@ -81,14 +81,26 @@ You may need to edit these ENV variables for your environment.
 The `no-e` flag installs t-route into the venv directly and doesn't use editable installs.
 
 ```sh
-NETCDF=/opt/homebrew/Cellar/netcdf-fortran/4.6.1/include/ LIBRARY_PATH=/opt/homebrew/Cellar/gcc/13.2.0/lib/gcc/13/:/opt/homebrew/lib:$LIBRARY_PATH ./compiler.sh no-e
+NETCDF=/opt/homebrew/Cellar/netcdf-fortran/4.6.1/include/ \
+LIBRARY_PATH=/opt/homebrew/Cellar/gcc/13.2.0/lib/gcc/13/:/opt/homebrew/lib:$LIBRARY_PATH \
+./compiler.sh no-e
 ```
 
 ## Back to ngen, build with supported components for this demo
 
 ```sh
 cd ../ngen
-cmake -B cmake_build -S . -DNGEN_WITH_PYTHON:BOOL=ON -DNGEN_WITH_BMI_C:=ON -DNGEN_WITH_BMI_FORTRAN:BOOL=ON -DUDUNITS_QUIET:BOOL=ON -DNGEN_WITH_NETCDF:=ON -DNGEN_WITH_SQLITE:=ON -DNGEN_WITH_ROUTING:=ON -DNGEN_UPDATE_GIT_SUBMODULES:=OFF -DNGEN_WITH_EXTERN_TOPMODEL:=OFF -DNGEN_WITH_MPI:=ON
+cmake -B cmake_build -S . \
+-DNGEN_WITH_PYTHON:BOOL=ON \
+-DNGEN_WITH_BMI_C:=ON \
+-DNGEN_WITH_BMI_FORTRAN:BOOL=ON \
+-DUDUNITS_QUIET:BOOL=ON \
+-DNGEN_WITH_NETCDF:=ON \
+-DNGEN_WITH_SQLITE:=ON \
+-DNGEN_WITH_ROUTING:=ON \
+-DNGEN_UPDATE_GIT_SUBMODULES:=OFF \
+-DNGEN_WITH_EXTERN_TOPMODEL:=OFF \
+-DNGEN_WITH_MPI:=ON
 
 make -j 8 -C cmake_build
 ```
@@ -100,7 +112,7 @@ cd cmake_build; ctest; cd ..
 ```
 
 ### The routing tests will fail due to the way test collection works
-Remove the arftificats from the t-route test and run these tests again.
+Remove the artifacts from the t-route test and run these tests again.
 May need to do this twice to get both routing tests passing in isolation.
 
 ```sh
