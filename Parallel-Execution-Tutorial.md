@@ -3,6 +3,10 @@ This demo is based on a clone of ngen at commit [70545d1](https://github.com/NOA
 
 More general information on building ngen can be found in [[Building]].
 
+This tutorial assumes that the ngen dependencies are installed and in sane enough location that standard cmake3 can find them.
+
+Additional dependencies required by this tutorial are python, SQLite3, NetCDF, and OpenMPI (refer to [[Building]] for more details on optional and required dependencies.)
+
 ```sh
 git clone https://github.com/noaa-owp/ngen
 cd ngen
