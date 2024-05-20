@@ -1,6 +1,8 @@
 # Info
 This demo is based on a clone of ngen at commit [6114cd5](https://github.com/NOAA-OWP/ngen/tree/6114cd52bcabb88e3fbd62279f584fa54bc8b1b6)
 
+More general information on building ngen can be found in [[Building]].
+
 ```sh
 git clone https://github.com/noaa-owp/ngen
 cd ngen
@@ -132,6 +134,8 @@ Partitioning 19194 catchments into 8 partitions.
 
 This creates the parallel partition file `huc_1_partitions.json`.
 
+For more information on the partition generator, see [[partition‐generator]].
+
 ## Create the output directories used for the simulation
 
 Note that `stream_output_dir` is the output directory in the `routing_config.yaml` and if it doesn't exist, the routing step will throw an error. Similarly, the `output_dir` below is the `output_root` defined in the `realization.json` input to ngen.
@@ -172,7 +176,7 @@ demo
 └── stream_output_dir
 ```
 
-# Run ngen
+## Run ngen
 
 Run the configured simulation using 8 processors
 
@@ -210,6 +214,7 @@ Named `realization.json` in the top level demo directory.  This realization conf
 
 as the formulation used by all catchments in the hydrofabric.  It runs a 720 hour (30 day) hourly simulation, forcing all catchments with the data from `forcing.csv` and puts the formulation outputs in `output_dir`.  Finally, it configures a routing simulation (via the routing Python module) to run at the end of the rainfall runoff simulations and passes the routing module the `routing_config.yaml`.
 
+More details on ngen realization configurations can be found in [[Realization Config]] and details on BMI formulations can be reviewd in [[Formulations-and-BMI]]
 <details>
 <summary>realization.json</summary>
 
@@ -326,6 +331,8 @@ as the formulation used by all catchments in the hydrofabric.  It runs a 720 hou
 
 ## Routing Config
 Named `routing_config.yaml` in the top level demo directory
+
+More details on current ngen and t-route integration can be found in [[Routing]]
 <details>
 <summary> routing_config.yaml </summary>
 
