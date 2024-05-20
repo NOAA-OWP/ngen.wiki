@@ -7,12 +7,14 @@ This tutorial assumes that the ngen dependencies are installed and in sane enoug
 
 Additional dependencies required by this tutorial are python, SQLite3, NetCDF, and OpenMPI (refer to [[Building]] for more details on optional and required dependencies.)
 
+# Get started with ngen code
+
 ```sh
 git clone https://github.com/noaa-owp/ngen
 cd ngen
 ```
 
-# Initialize submodules used in this demo
+## Initialize submodules used in this demo
 
 ```sh
 git submodule update --init --recursive -- test/googletest
@@ -24,7 +26,7 @@ git submodule update --init --recursive -- extern/sloth
 git submodule update --init --recursive -- extern/evapotranspiration/
 ```
 
-# Build the various model submodules
+## Build the various model submodules
 
 ```sh
 cmake -B extern/cfe/cmake_build -S extern/cfe/cfe/ -DNGEN=ON
@@ -91,7 +93,7 @@ LIBRARY_PATH=/opt/homebrew/Cellar/gcc/13.2.0/lib/gcc/13/:/opt/homebrew/lib:$LIBR
 ./compiler.sh no-e
 ```
 
-## Back to ngen, build with supported components for this demo
+# Back to ngen, build with supported components for this demo
 
 ```sh
 cd ../ngen
@@ -203,6 +205,8 @@ mpirun -n 8 ./ngen nextgen_01.gpkg all nextgen_01.gpkg all realization.json huc_
 
 This takes ~ 9 minutes on a 16 core M2 MacBook.
 
+---
+
 # Shortcuts taken in this demo
 The bmi configuration files are the same for ALL catchments.  A more realistic realization would configure the various `init_config` keys in the `realization.json` using a pattern, e.g.
 
@@ -218,6 +222,8 @@ Similarly, the forcings applied to each catchment in this example come from a si
     "provider": "NetCDF"
 }
 ```
+
+---
 
 # Supplementary Configurations
 
