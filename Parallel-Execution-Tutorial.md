@@ -138,7 +138,11 @@ ln -s ../cmake_build/ngen .
 ln -s ../cmake_build/partitionGenerator .
 ```
 
-In the demo folder I have a vpu hydrofabric of huc 01, `nextgen_01.gpkg`.
+In the demo folder I have a vpu hydrofabric of huc 01, `nextgen_01.gpkg`.  
+> [!Note]
+> This can be replaced by any hydrofabric geopackage which has 8 or more catchments in it.
+>
+> Just replace `nextgen_01` with your hydrofabric file name in the following steps.
 
 ## Partition the hydrofabric
 
