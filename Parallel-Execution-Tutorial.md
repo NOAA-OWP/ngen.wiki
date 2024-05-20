@@ -1,5 +1,5 @@
 # Info
-This demo is based on a clone of ngen at commit [6114cd5](https://github.com/NOAA-OWP/ngen/tree/6114cd52bcabb88e3fbd62279f584fa54bc8b1b6)
+This demo is based on a clone of ngen at commit [70545d1](https://github.com/NOAA-OWP/ngen/tree/70545d15d24d67952bca42bf04384d945120b6a4)
 
 More general information on building ngen can be found in [[Building]].
 
