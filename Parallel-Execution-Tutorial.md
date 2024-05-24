@@ -88,8 +88,9 @@ You may need to edit these ENV variables for your environment.
 The `no-e` flag installs t-route into the venv directly and doesn't use editable installs.
 
 ```sh
-NETCDF=/opt/homebrew/Cellar/netcdf-fortran/4.6.1/include/ \
-LIBRARY_PATH=/opt/homebrew/Cellar/gcc/13.2.0/lib/gcc/13/:/opt/homebrew/lib:$LIBRARY_PATH \
+# verified to work with netcdf-fortran 4.6.1 and gcc 13.2.0
+NETCDF=$(brew --prefix netcdf-fortran)/include \
+LIBRARY_PATH=$(brew --prefix gcc)/lib/gcc/current/:$(brew --prefix)/lib:$LIBRARY_PATH \
 ./compiler.sh no-e
 ```
 
