@@ -142,6 +142,9 @@ There are some special BMI formulation config parameters which are required in c
 * `fixed_time_step`
   * boolean value to indicate whether this model has a fixed time step size
   * implied to be `true` by default
+* `output_precision`
+  * integer value to control the output floating point precision of fields in `cat-{{id}}.csv` output files
+  * implied to be `9` by default
 
 <details>
 <summary><strong>Single-BMI Formulation JSON</strong></summary>
@@ -157,6 +160,7 @@ There are some special BMI formulation config parameters which are required in c
 		"allow_exceed_end_time": true | false,
 		"main_output_variable": "string",
 		"uses_forcing_file": true | false,
+		"output_precision": integer,
 		"model_params": {
 			"<model-variable>": "<value>"
 		},
@@ -175,6 +179,7 @@ There are some special BMI formulation config parameters which are required in c
     - `allow_exceed_end_time`:
     - `main_output_variable`:
     - `uses_forcing_file`:
+    - `output_precision`:
     - `model_params`:
     - `variables_names_map`:
 	
@@ -191,6 +196,7 @@ There are some special BMI formulation config parameters which are required in c
 	    "model_type_name": "",
 	    "allow_exceed_end_time": bool,
 	    "main_output_variable": "",
+	    "output_precision": integer,
 	    "modules": [
 		    // <ref: single-bmi>...
 	    ]
